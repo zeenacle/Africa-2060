@@ -233,8 +233,8 @@ button {
 .hero-image {
     position: absolute;
     inset: 0;
-    background-image: url("https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=2200&q=90");
-    background-position: center;
+    background-image: url("/assets/photos/african-professionals-lagos.jpg");
+    background-position: center 22%;
     background-size: cover;
     transform: scale(1.01);
     animation: heroZoom 18s ease-in-out infinite alternate;
@@ -696,9 +696,9 @@ button {
 .africa-feature-image {
     position: absolute;
     inset: 0;
-    background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2000&q=85");
+    background-image: url("/assets/photos/african-women-boardroom.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center 25%;
 }
 
 .africa-feature-overlay {
@@ -2496,6 +2496,74 @@ body > footer {
     color: var(--navy);
 }
 
+/* Institutional Photography on Organogram Page */
+.page-hero-photo {
+    background-size: cover;
+    background-position: center 25%;
+}
+
+.org-photo-band {
+    background: var(--white);
+    padding: 52px 0;
+    border-top: 1px solid var(--border);
+}
+
+.org-photo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.org-photo-card {
+    margin: 0;
+    background: var(--light);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.org-photo-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.org-photo-card figcaption {
+    padding: 16px 18px;
+    border-top: 3px solid var(--red);
+    background: var(--white);
+}
+
+.org-photo-card figcaption span {
+    display: block;
+    color: var(--red);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.org-photo-card figcaption strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.mission-visual {
+    margin: 24px 0 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .16);
+}
+
+.mission-visual img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
 /* Quick Jump Bar */
 .org-toc-band {
     background: var(--white);
@@ -2870,7 +2938,8 @@ body > footer {
     .mission-narrative-grid,
     .support-essays { grid-template-columns: 1fr; }
     .org-executive-grid,
-    .org-programmes-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org-programmes-six,
+    .org-photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .org-branch-connector { height: 22px; }
     .org-branch-bar { display: none; }
     .org-branch-stem { height: 22px; }
@@ -2884,7 +2953,7 @@ body > footer {
     .page-hero, main > section, .partnership-section, .narrative-section, .mission-narrative-band { padding-top: 52px; padding-bottom: 52px; }
     .page-hero h1, .programme-hero h1 { font-size: 38px; }
     .form-grid, .impact-columns, .programme-grid, .programmes-grid-six, .focus-grid, .visual-showcase, .work-list, .footer-grid,
-    .org-executive-grid, .org-programmes-six, .org-support-grid { grid-template-columns: 1fr; }
+    .org-executive-grid, .org-programmes-six, .org-support-grid, .org-photo-strip { grid-template-columns: 1fr; }
     .purpose-grid { gap: 35px; }
     .work-list, .impact-columns, .focus-grid { border-left: 0; }
     .org-governance-frame, .org-programmes-frame, .org-support-frame { padding: 18px; }
