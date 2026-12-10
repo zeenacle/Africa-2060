@@ -92,9 +92,12 @@ export const NEWS_STATUSES = new Set(["draft", "published", "archived"]);
 export const LEADERSHIP_LAYERS = new Set([
   "network",
   "governing_board",
+  "senate_council",
+  "board_of_trustees",
   "presidency",
-  "founder",
+  "executive_directorate",
   "programme_coordinator",
+  "support_function",
 ]);
 
 export function clean(value, max = 1000) {
@@ -124,6 +127,7 @@ export function validUuid(value) {
 
 export function normalizeProgrammeCode(value) {
   const code = clean(value, 20).toUpperCase();
+  if (code === "JCP") return "SDP";
   return PROGRAMME_SET.has(code) ? code : "";
 }
 
@@ -776,3 +780,4 @@ export function validateAdminUserPayload(body = {}, partial = false) {
   }
   return { errors, data };
 }
+

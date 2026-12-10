@@ -217,25 +217,44 @@ test("public institutional, programme, impact, partnership, and news APIs", asyn
   const inst = await (await fetch(`${BASE}/api/institution`)).json();
   assert.equal(inst.institution.short_name, "ASTI");
   assert.equal(inst.institution.umbrella_network, "Zeenacle Network");
-  assert.equal(inst.founders.length, 4);
+  assert.equal(inst.institution.governing_board_total_seats, 22);
+  assert.equal(inst.institution.senate_council_seats, 15);
+  assert.equal(inst.institution.board_of_trustees_seats, 7);
+  assert.equal(inst.governance_bodies.length, 3);
   assert.ok(inst.organogram.some((n) => n.code === "ZEENACLE_NETWORK"));
   assert.ok(inst.organogram.some((n) => n.code === "GOVERNING_BOARD"));
+  assert.ok(inst.organogram.some((n) => n.code === "SENATE_COUNCIL"));
+  assert.ok(inst.organogram.some((n) => n.code === "BOARD_OF_TRUSTEES"));
   assert.ok(inst.organogram.some((n) => n.code === "PRESIDENT"));
+  assert.equal(
+    inst.organogram.filter((n) => n.layer === "executive_directorate").length,
+    5,
+  );
   assert.equal(
     inst.organogram.filter((n) => n.layer === "programme_coordinator").length,
     6,
   );
+  assert.equal(
+    inst.organogram.filter((n) => n.layer === "support_function").length,
+    7,
+  );
+  assert.equal(
+    inst.organogram.filter((n) => n.layer === "founder").length,
+    0,
+  );
+  assert.equal(inst.flagship_missions[0].code, "MISSION_100M_JOBS");
+  assert.equal(inst.flagship_missions[0].home_programme_code, "SDP");
 
   const progs = await (await fetch(`${BASE}/api/programmes`)).json();
   assert.equal(progs.items.length, 6);
   assert.deepEqual(
     progs.items.map((p) => p.code),
-    ["YEP", "EIP", "EDP", "LDP", "SPP", "JCP"],
+    ["YEP", "EIP", "EDP", "LDP", "SPP", "SDP"],
   );
 
-  const jcpBySlug = await fetch(`${BASE}/api/programmes/job-creation`);
-  assert.equal(jcpBySlug.status, 200);
-  assert.equal((await jcpBySlug.json()).programme.code, "JCP");
+  const sdpBySlug = await fetch(`${BASE}/api/programmes/sustainable-development`);
+  assert.equal(sdpBySlug.status, 200);
+  assert.equal((await sdpBySlug.json()).programme.code, "SDP");
 
   const yepByCode = await fetch(`${BASE}/api/programmes/YEP`);
   assert.equal(yepByCode.status, 200);
@@ -327,8 +346,8 @@ test("public partnership & contact enquiries with idempotency, validation, and h
       name: "Chinedu Okafor",
       email: "chinedu@example.org",
       subject: "Youth participation",
-      programme_code: "JCP",
-      message: "Requesting details on upcoming Nigeria job creation cohorts.",
+      programme_code: "SDP",
+      message: "Requesting details on upcoming Sustainable Development and 100 Million Jobs cohorts.",
     }),
   });
   assert.equal(res.status, 201);
@@ -420,19 +439,19 @@ test("RBAC, programme scoping, impact verification workflow, partners, news, aud
   });
   assert.equal(benRes.status, 201);
 
-  // YEP coordinator CANNOT write to JCP or create admin users or publish impact reports directly
-  const forbiddenJcp = await fetch(
-    `${BASE}/api/admin/programmes/JCP/activities`,
+  // YEP coordinator CANNOT write to SDP or create admin users or publish impact reports directly
+  const forbiddenSdp = await fetch(
+    `${BASE}/api/admin/programmes/SDP/activities`,
     {
       method: "POST",
       headers: yepHeaders,
       body: JSON.stringify({
-        title: "Unauthorized JCP Activity",
+        title: "Unauthorized SDP Activity",
         description: "Should fail RBAC scope check.",
       }),
     },
   );
-  assert.equal(forbiddenJcp.status, 403);
+  assert.equal(forbiddenSdp.status, 403);
 
   const forbiddenUsers = await fetch(`${BASE}/api/admin/users`, {
     headers: yepHeaders,
@@ -498,9 +517,9 @@ test("RBAC, programme scoping, impact verification workflow, partners, news, aud
   });
   assert.equal(boardWriteInst.status, 403);
 
-  // Assign coordinator to JCP
+  // Assign coordinator to SDP
   const assignRes = await fetch(
-    `${BASE}/api/admin/programmes/JCP/coordinator`,
+    `${BASE}/api/admin/programmes/SDP/coordinator`,
     {
       method: "POST",
       headers: superHeaders,
@@ -532,7 +551,7 @@ test("RBAC, programme scoping, impact verification workflow, partners, news, aud
       country: "Nigeria",
       contact_name: "Director of Partnerships",
       contact_email: "private-contact@consortium.ng",
-      programme_codes: ["YEP", "JCP"],
+      programme_codes: ["YEP", "SDP"],
       status: "assessment",
       is_public: false,
     }),

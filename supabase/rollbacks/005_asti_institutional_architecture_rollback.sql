@@ -12,6 +12,7 @@ drop table if exists public.partner_organisations;
 drop table if exists public.programme_reports;
 drop table if exists public.programme_beneficiaries;
 drop table if exists public.programme_activities;
+drop table if exists public.institutional_missions;
 
 drop index if exists public.institutional_enquiries_programme_idx;
 
@@ -24,4 +25,5 @@ alter table public.institutional_enquiries
 
 drop table if exists public.programmes;
 drop table if exists public.institutional_leadership;
+drop table if exists public.governance_bodies;
 drop table if exists public.institution_profile;

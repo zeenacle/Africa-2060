@@ -206,3 +206,4 @@ export function createEmailService(config, repository, metrics) {
     },
   };
 }
+

@@ -333,7 +333,7 @@ components:
           enum: [Government, Universities & Research, Private Sector, Development Organisations, Community Organisation]
         programme_code:
           type: string
-          enum: [YEP, EIP, EDP, LDP, SPP, JCP]
+          enum: [YEP, EIP, EDP, LDP, SPP, SDP]
         collaboration_interests:
           type: array
           items: {type: string}
@@ -349,5 +349,5 @@ components:
         subject: {type: string, maxLength: 200}
         programme_code:
           type: string
-          enum: [YEP, EIP, EDP, LDP, SPP, JCP]
+          enum: [YEP, EIP, EDP, LDP, SPP, SDP]
         message: {type: string, maxLength: 5000}

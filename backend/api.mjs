@@ -355,20 +355,22 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
     }
 
     if (method === "GET" && pathname === "/api/institution") {
-      const [profile, leadership] = await Promise.all([
-        repository.getInstitutionProfile(),
-        repository.listLeadership({ publicOnly: true }),
-      ]);
-      const founders = leadership.filter((x) => x.layer === "founder");
-      const organogram = leadership.filter((x) => x.layer !== "founder");
+      const [profile, governanceBodies, organogram, missions] =
+        await Promise.all([
+          repository.getInstitutionProfile(),
+          repository.listGovernanceBodies(),
+          repository.listLeadership({ publicOnly: true }),
+          repository.listInstitutionalMissions(),
+        ]);
       return json(
         res,
         200,
         {
           ok: true,
           institution: profile,
+          governance_bodies: governanceBodies,
           organogram,
-          founders,
+          flagship_missions: missions,
         },
         id,
       );
@@ -1463,3 +1465,4 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
     return json(res, 404, { message: "Admin endpoint not found." }, id);
   };
 }
+

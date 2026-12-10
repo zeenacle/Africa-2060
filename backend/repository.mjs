@@ -3,8 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  DEFAULT_GOVERNANCE_BODIES,
   DEFAULT_INSTITUTION_PROFILE,
   DEFAULT_LEADERSHIP,
+  DEFAULT_MISSIONS,
   DEFAULT_PROGRAMMES,
 } from "./domain/asti-defaults.mjs";
 
@@ -43,8 +45,10 @@ function createLocalRepository() {
     auditEvents: path.join(DATA_DIR, "audit-events.ndjson"),
     adminAuditLogs: path.join(DATA_DIR, "admin-audit-logs.ndjson"),
     institution: path.join(DATA_DIR, "institution-profile.json"),
+    governanceBodies: path.join(DATA_DIR, "governance-bodies.json"),
     leadership: path.join(DATA_DIR, "leadership.json"),
     programmes: path.join(DATA_DIR, "programmes.json"),
+    missions: path.join(DATA_DIR, "institutional-missions.json"),
     activities: path.join(DATA_DIR, "programme-activities.json"),
     beneficiaries: path.join(DATA_DIR, "programme-beneficiaries.json"),
     programmeReports: path.join(DATA_DIR, "programme-reports.json"),
@@ -98,6 +102,12 @@ function createLocalRepository() {
       ...clone(DEFAULT_INSTITUTION_PROFILE),
       updated_at: new Date().toISOString(),
     });
+  }
+  if (!fs.existsSync(files.governanceBodies)) {
+    writeJson(files.governanceBodies, clone(DEFAULT_GOVERNANCE_BODIES));
+  }
+  if (!fs.existsSync(files.missions)) {
+    writeJson(files.missions, clone(DEFAULT_MISSIONS));
   }
   if (!fs.existsSync(files.leadership)) {
     const now = new Date().toISOString();
@@ -184,6 +194,16 @@ function createLocalRepository() {
     async getInstitutionProfile() {
       return readJson(files.institution, DEFAULT_INSTITUTION_PROFILE);
     },
+    async listGovernanceBodies() {
+      return readJson(files.governanceBodies, DEFAULT_GOVERNANCE_BODIES).sort(
+        (a, b) => (a.display_order ?? 0) - (b.display_order ?? 0),
+      );
+    },
+    async listInstitutionalMissions() {
+      return readJson(files.missions, DEFAULT_MISSIONS).filter(
+        (m) => m.is_active !== false,
+      );
+    },
     async updateInstitutionProfile(updates) {
       const current = readJson(files.institution, DEFAULT_INSTITUTION_PROFILE);
       const next = {
@@ -247,8 +267,11 @@ function createLocalRepository() {
     },
     async findProgramme(identifier) {
       const key = String(identifier || "").trim();
-      const upper = key.toUpperCase();
-      const lower = key.toLowerCase();
+      const upper = key.toUpperCase() === "JCP" ? "SDP" : key.toUpperCase();
+      const lower =
+        key.toLowerCase() === "job-creation"
+          ? "sustainable-development"
+          : key.toLowerCase();
       return (
         readJson(files.programmes, DEFAULT_PROGRAMMES).find(
           (p) => p.code === upper || p.slug === lower,
@@ -692,8 +715,10 @@ function createSupabaseRepository(config) {
     emailDeliveries: process.env.SUPABASE_EMAIL_TABLE || "email_deliveries",
     auditEvents: process.env.SUPABASE_AUDIT_TABLE || "audit_events",
     institutionProfile: "institution_profile",
+    governanceBodies: "governance_bodies",
     leadership: "institutional_leadership",
     programmes: "programmes",
+    institutionalMissions: "institutional_missions",
     programmeActivities: "programme_activities",
     programmeBeneficiaries: "programme_beneficiaries",
     programmeReports: "programme_reports",
@@ -865,6 +890,12 @@ function createSupabaseRepository(config) {
       const rows = await select(`${t.institutionProfile}?select=*&id=eq.asti&limit=1`);
       return rows[0] || clone(DEFAULT_INSTITUTION_PROFILE);
     },
+    async listGovernanceBodies() {
+      return select(`${t.governanceBodies}?select=*&order=display_order.asc`);
+    },
+    async listInstitutionalMissions() {
+      return select(`${t.institutionalMissions}?select=*&is_active=eq.true`);
+    },
     async updateInstitutionProfile(updates) {
       return patchOne(`${t.institutionProfile}?id=eq.asti`, {
         ...updates,
@@ -895,8 +926,11 @@ function createSupabaseRepository(config) {
     },
     async findProgramme(identifier) {
       const key = String(identifier || "").trim();
-      const upper = key.toUpperCase();
-      const lower = key.toLowerCase();
+      const upper = key.toUpperCase() === "JCP" ? "SDP" : key.toUpperCase();
+      const lower =
+        key.toLowerCase() === "job-creation"
+          ? "sustainable-development"
+          : key.toLowerCase();
       const byCode = await select(
         `${t.programmes}?select=*&code=eq.${encodeURIComponent(upper)}&limit=1`,
       );
