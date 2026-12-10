@@ -1,45 +1,35 @@
-# Africa 2060 API contract
+# ASTI Institutional API Contract
 
 ## Public endpoints
 
-### GET /api/health
-Returns storage and email readiness. `503` means a configured production dependency is unavailable.
+### Read-only institutional APIs
+- `GET /api/health` — Storage and email readiness (`503` if a required production dependency is unavailable).
+- `GET /api/institution` — Institutional identity, organogram hierarchy (Zeenacle Network → Governing Board → President → Six Programme Coordinators), and founders.
+- `GET /api/programmes` — Lists all six official ASTI programmes (`YEP`, `EIP`, `EDP`, `LDP`, `SPP`, `JCP`).
+- `GET /api/programmes/:identifier` — Programme detail by canonical code (`YEP`..`JCP`) or slug (`youth-empowerment`..`job-creation`), including active public activities, active indicators, and verified published impact reports.
+- `GET /api/impact` — ASTI's four-pillar measurement framework (`Reach`, `Capability`, `Opportunity`, `Outcome`) and strictly verified/published impact reports (`?programme=&period=`).
+- `GET /api/partnerships` — Collaboration models and formally active, public-approved partners only.
+- `GET /api/news` — Published institutional news and updates (`?category=&programme=&limit=`).
 
-### POST /api/investment-enquiries
-Required: `name`, `organisation`, `email`, `message`.
-Optional: `country`, `interest`, `investment_interest`, `website` (honeypot).
+### Public enquiry intake
+Public `POST` requests enforce origin checks, IP rate limiting, JSON content-type, payload size limits, honeypot (`website`) spam validation, and optional `Idempotency-Key` deduplication.
 
-### POST /api/partner-enquiries
-Required: `name`, `organisation`, `email`, `partner_type`, `message`.
-Optional: `country`, `interest`, `contribution[]`, `website` (honeypot).
+- `POST /api/partnership-enquiries` (alias: `POST /api/partner-enquiries`)
+  - Required: `name`, `organisation`, `email`, `institutional_category`, `message`
+  - Optional: `country`, `programme_code`, `collaboration_interests[]`, `website` (honeypot)
+- `POST /api/contact`
+  - Required: `name`, `email`, `message`
+  - Optional: `organisation`, `country`, `subject`, `programme_code`, `website` (honeypot)
 
-### POST /api/contact
-Required: `name`, `email`, `message`.
-Optional: `organisation`, `country`, `subject`, `website` (honeypot).
+*(Note: The legacy `/api/investment-enquiries` route is retired and returns `410 Gone`.)*
 
-Public POST requests may send an `Idempotency-Key` header to make retries safe.
+## Administrative & governance endpoints
 
-## Internal endpoints
+All `/api/admin/*` endpoints require `Authorization: Bearer <token>` and enforce role-based access control (`super_admin`, `governing_board`, `president`, `programme_coordinator`, `communications_admin`) with programme-level scoping for coordinators. All administrative mutations are logged in `admin_audit_logs`.
 
-`GET /api/admin/enquiries?type=&status=&limit=` and `PATCH /api/admin/enquiries/:id` are protected by `Authorization: Bearer <ADMIN_API_TOKEN>`.
-
-These endpoints are intended for a temporary server-side operational interface. A full identity-based admin console can be added later without changing the public enquiry API.
-
-## Operations endpoints
-- `GET /api/admin/metrics` — protected operational counters and storage health.
-- `POST /api/admin/retention` — protected retention control. Defaults to dry-run; send `X-Retention-Dry-Run: false` to apply configured retention windows.
-
-Retention is also available as a server-side CLI: `npm run retention:dry-run` and `npm run retention:apply`.
-
-## Operational hardening
-- `TRUST_PROXY` defaults to `false`; enable it only when the deployment proxy is trusted.
-- Email retries are limited and only transient provider failures are retried.
-- Email provider calls time out after 10 seconds.
-
-## Integration contract
-
-The database contract is defined by the ordered migrations in `supabase/migrations/`.
-Run them in filename order. `npm run contract:check` verifies that the application,
-OpenAPI document, environment template and migration set contain the required contract.
-
-The browser never receives `SUPABASE_SERVICE_ROLE_KEY`. Only the server uses that credential.
+- **Institutional Management**: `GET/PATCH /api/admin/institution`, `GET/POST /api/admin/leadership`, `PATCH /api/admin/leadership/:id`
+- **Programme Management**: `GET /api/admin/programmes`, `PATCH /api/admin/programmes/:code`, `POST /api/admin/programmes/:code/coordinator`, `GET/POST /api/admin/programmes/:code/activities`, `PATCH /api/admin/activities/:id`, `GET/POST /api/admin/programmes/:code/beneficiaries`, `GET/POST /api/admin/programmes/:code/reports`
+- **Partnerships Management**: `GET/POST /api/admin/partners`, `PATCH /api/admin/partners/:id`, `GET/POST /api/admin/partners/:id/relationships`
+- **Impact Management**: `GET/POST /api/admin/impact/indicators`, `GET/POST /api/admin/impact/reports`, `PATCH /api/admin/impact/reports/:id` (verification/publishing requires `president`, `governing_board`, or `super_admin`)
+- **Communication Management**: `GET /api/admin/enquiries`, `PATCH /api/admin/enquiries/:id`, `GET /api/admin/enquiries/:id/events`, `GET/POST /api/admin/news`, `PATCH /api/admin/news/:id`
+- **Governance & Operations**: `GET/POST /api/admin/users`, `PATCH /api/admin/users/:id`, `GET /api/admin/audit-logs`, `GET /api/admin/reports/oversight`, `GET /api/admin/metrics`, `POST /api/admin/retention`

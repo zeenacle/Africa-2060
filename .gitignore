@@ -1,4 +1,5 @@
 .env
+/data/
 /data/*.ndjson
 node_modules/
 .DS_Store

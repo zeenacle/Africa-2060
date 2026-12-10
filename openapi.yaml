@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: Africa 2060 Institutional Enquiry API
-  version: 1.0.0
-  description: Public enquiry and protected operational API for Africa 2060.
+  title: ASTI Institutional API
+  version: 2.0.0
+  description: Public institutional information, enquiry intake, and role-based administrative governance API for ASTI | Transforming Lives. Building Africa.
 servers:
   - url: https://YOUR_PRODUCTION_HOST
 paths:
@@ -12,28 +12,70 @@ paths:
       responses:
         '200': {description: Ready}
         '503': {description: Dependency unavailable}
-  /api/investment-enquiries:
+  /api/institution:
+    get:
+      summary: Retrieve ASTI institutional identity, organogram hierarchy and founders
+      responses:
+        '200': {description: Institutional metadata returned}
+  /api/programmes:
+    get:
+      summary: List all six official ASTI programmes
+      responses:
+        '200': {description: Programme directory returned}
+  /api/programmes/{identifier}:
+    get:
+      summary: Retrieve a single ASTI programme by code (YEP-JCP) or slug
+      parameters:
+        - name: identifier
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Programme details returned}
+        '404': {description: Programme not found}
+  /api/impact:
+    get:
+      summary: Retrieve ASTI impact measurement framework and verified published reports
+      parameters:
+        - name: programme
+          in: query
+          schema: {type: string}
+        - name: period
+          in: query
+          schema: {type: string}
+      responses:
+        '200': {description: Approved impact information returned}
+  /api/partnerships:
+    get:
+      summary: Retrieve ASTI collaboration models and verified active public partners
+      responses:
+        '200': {description: Partnership information returned}
+  /api/news:
+    get:
+      summary: List published institutional news and updates
+      parameters:
+        - name: category
+          in: query
+          schema: {type: string}
+        - name: programme
+          in: query
+          schema: {type: string}
+      responses:
+        '200': {description: Published news returned}
+  /api/partnership-enquiries:
     post:
-      summary: Submit an investment enquiry
+      summary: Submit an ASTI partnership enquiry
       parameters:
         - {$ref: '#/components/parameters/IdempotencyKey'}
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/InvestmentEnquiry'}
-      responses: {'201': {description: Received}, '422': {description: Validation error}, '429': {description: Rate limited}}
-  /api/partner-enquiries:
-    post:
-      summary: Submit a partner enquiry
-      parameters:
-        - {$ref: '#/components/parameters/IdempotencyKey'}
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: {$ref: '#/components/schemas/PartnerEnquiry'}
-      responses: {'201': {description: Received}, '422': {description: Validation error}, '429': {description: Rate limited}}
+            schema: {$ref: '#/components/schemas/PartnershipEnquiry'}
+      responses:
+        '201': {description: Received}
+        '422': {description: Validation error}
+        '429': {description: Rate limited}
   /api/contact:
     post:
       summary: Submit a general contact enquiry
@@ -44,15 +86,221 @@ paths:
         content:
           application/json:
             schema: {$ref: '#/components/schemas/ContactEnquiry'}
-      responses: {'201': {description: Received}, '422': {description: Validation error}, '429': {description: Rate limited}}
+      responses:
+        '201': {description: Received}
+        '422': {description: Validation error}
+        '429': {description: Rate limited}
 
+  /api/admin/institution:
+    get:
+      summary: Read institutional profile
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Profile}, '401': {description: Unauthorized}}
+    patch:
+      summary: Update institutional profile
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Updated}, '401': {description: Unauthorized}, '403': {description: Forbidden}}
+  /api/admin/leadership:
+    get:
+      summary: List organogram leadership records
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Leadership list}, '401': {description: Unauthorized}}
+    post:
+      summary: Create leadership record
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}, '401': {description: Unauthorized}, '403': {description: Forbidden}}
+  /api/admin/leadership/{id}:
+    patch:
+      summary: Update leadership record
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Updated}, '404': {description: Not found}}
+  /api/admin/programmes:
+    get:
+      summary: List programmes accessible to the authenticated administrator
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Programmes}, '401': {description: Unauthorized}}
+  /api/admin/programmes/{code}:
+    patch:
+      summary: Update programme details or status
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Updated}, '403': {description: Forbidden}}
+  /api/admin/programmes/{code}/coordinator:
+    post:
+      summary: Assign a programme coordinator
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Assigned}, '403': {description: Forbidden}}
+  /api/admin/programmes/{code}/activities:
+    get:
+      summary: List programme activities
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Activities}}
+    post:
+      summary: Record a programme activity
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'201': {description: Created}}
+  /api/admin/activities/{id}:
+    patch:
+      summary: Update a programme activity
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}}
+  /api/admin/programmes/{code}/beneficiaries:
+    get:
+      summary: List internal programme beneficiary participation records
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Beneficiary records}}
+    post:
+      summary: Record programme beneficiary participation
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'201': {description: Created}}
+  /api/admin/programmes/{code}/reports:
+    get:
+      summary: List coordinator programme reports
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'200': {description: Reports}}
+    post:
+      summary: Submit a programme report
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: code, in: path, required: true, schema: {type: string}}
+      responses: {'201': {description: Created}}
+  /api/admin/partners:
+    get:
+      summary: List institutional partner organisations
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Partners}}
+    post:
+      summary: Create partner organisation record
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}}
+  /api/admin/partners/{id}:
+    patch:
+      summary: Update partner lifecycle status and details
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}}
+  /api/admin/partners/{id}/relationships:
+    get:
+      summary: List partner relationship interactions
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Relationships}}
+    post:
+      summary: Record a partner interaction or follow-up
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'201': {description: Created}}
+  /api/admin/impact/indicators:
+    get:
+      summary: List impact indicators
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Indicators}}
+    post:
+      summary: Create an impact indicator
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}}
+  /api/admin/impact/reports:
+    get:
+      summary: List all impact reports (draft, submitted, verified, published)
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Impact reports}}
+    post:
+      summary: Create an impact report
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}}
+  /api/admin/impact/reports/{id}:
+    patch:
+      summary: Update or verify/publish an impact report
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}, '403': {description: Forbidden}}
+  /api/admin/news:
+    get:
+      summary: List all news and institutional updates
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: News list}}
+    post:
+      summary: Create a news update
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}}
+  /api/admin/news/{id}:
+    patch:
+      summary: Update or publish a news update
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}}
+  /api/admin/enquiries:
+    get:
+      summary: List partnership and contact enquiries
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Enquiries}, '401': {description: Unauthorized}}
+  /api/admin/enquiries/{id}:
+    patch:
+      summary: Update enquiry status, assignment or follow-up notes
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}, '404': {description: Not found}}
+  /api/admin/enquiries/{id}/events:
+    get:
+      summary: List audit events for an enquiry
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Audit events}}
+  /api/admin/users:
+    get:
+      summary: List administrative users (super_admin only)
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Users}, '403': {description: Forbidden}}
+    post:
+      summary: Provision a role-based administrative user
+      security: [{bearerAuth: []}]
+      responses: {'201': {description: Created}}
+  /api/admin/users/{id}:
+    patch:
+      summary: Update administrative user role, programme scope or active state
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses: {'200': {description: Updated}}
+  /api/admin/audit-logs:
+    get:
+      summary: Read institutional administrative audit logs
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Audit logs}}
+  /api/admin/reports/oversight:
+    get:
+      summary: Retrieve aggregated institutional oversight report
+      security: [{bearerAuth: []}]
+      responses: {'200': {description: Oversight report}}
   /api/admin/metrics:
     get:
-      summary: Read protected operational metrics
+      summary: Read operational metrics and storage health
       security: [{bearerAuth: []}]
-      responses:
-        '200': {description: Metrics returned}
-        '401': {description: Unauthorized}
+      responses: {'200': {description: Metrics}}
   /api/admin/retention:
     post:
       summary: Inspect or apply configured retention
@@ -61,47 +309,7 @@ paths:
         - in: header
           name: X-Retention-Dry-Run
           schema: {type: string, enum: ['true', 'false']}
-      responses:
-        '200': {description: Retention operation completed}
-        '401': {description: Unauthorized}
-
-  /api/admin/enquiries:
-    get:
-      summary: List enquiries
-      security: [{bearerAuth: []}]
-      responses: {'200': {description: Enquiries}, '401': {description: Unauthorized}}
-  /api/admin/enquiries/{id}:
-    patch:
-      summary: Update enquiry status
-      security: [{bearerAuth: []}]
-      parameters:
-        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [status]
-              properties:
-                status: {type: string, enum: [received, reviewing, closed, spam]}
-      responses: {'200': {description: Updated}, '401': {description: Unauthorized}, '404': {description: Not found}}
-  /api/admin/enquiries/{id}/events:
-    get:
-      summary: List audit events for an enquiry
-      security:
-        - bearerAuth: []
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema: {type: string, format: uuid}
-        - name: limit
-          in: query
-          schema: {type: integer, minimum: 1, maximum: 200, default: 100}
-      responses:
-        '200': {description: Audit events}
-        '401': {description: Unauthorized}
+      responses: {'200': {description: Retention operation completed}}
 
 components:
   parameters:
@@ -112,7 +320,25 @@ components:
   securitySchemes:
     bearerAuth: {type: http, scheme: bearer}
   schemas:
-    Base:
+    PartnershipEnquiry:
+      type: object
+      required: [name, organisation, email, institutional_category, message]
+      properties:
+        name: {type: string, maxLength: 120}
+        organisation: {type: string, maxLength: 160}
+        email: {type: string, format: email}
+        country: {type: string, maxLength: 100}
+        institutional_category:
+          type: string
+          enum: [Government, Universities & Research, Private Sector, Development Organisations, Community Organisation]
+        programme_code:
+          type: string
+          enum: [YEP, EIP, EDP, LDP, SPP, JCP]
+        collaboration_interests:
+          type: array
+          items: {type: string}
+        message: {type: string, maxLength: 5000}
+    ContactEnquiry:
       type: object
       required: [name, email, message]
       properties:
@@ -120,23 +346,8 @@ components:
         organisation: {type: string, maxLength: 160}
         email: {type: string, format: email}
         country: {type: string, maxLength: 100}
+        subject: {type: string, maxLength: 200}
+        programme_code:
+          type: string
+          enum: [YEP, EIP, EDP, LDP, SPP, JCP]
         message: {type: string, maxLength: 5000}
-    InvestmentEnquiry:
-      allOf:
-        - {$ref: '#/components/schemas/Base'}
-        - type: object
-          required: [organisation]
-          properties:
-            interest: {type: string, maxLength: 200}
-            investment_interest: {type: string, maxLength: 300}
-    PartnerEnquiry:
-      allOf:
-        - {$ref: '#/components/schemas/Base'}
-        - type: object
-          required: [organisation, partner_type]
-          properties:
-            partner_type: {type: string, enum: [Investors, Corporate Partners, Sponsors & Foundations, Institutions]}
-            interest: {type: string, maxLength: 200}
-            contribution: {type: array, maxItems: 6, items: {type: string}}
-    ContactEnquiry:
-      $ref: '#/components/schemas/Base'
