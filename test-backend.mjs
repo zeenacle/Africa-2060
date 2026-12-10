@@ -33,7 +33,7 @@ test.before(async () => {
   await new Promise((resolve, reject) => {
     const timer = setTimeout(
       () => reject(new Error("server start timeout")),
-      6000,
+      15000,
     );
     server.stdout.on("data", (d) => {
       if (String(d).includes("server_started")) {

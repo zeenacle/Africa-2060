@@ -2540,7 +2540,7 @@ body > footer {
 /* Authoritative Institutional Narrative Sections */
 .narrative-section {
     background: var(--white);
-    padding: 84px 0;
+    padding: 58px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -2732,7 +2732,7 @@ body > footer {
 .mission-narrative-band {
     background: var(--navy);
     color: var(--white);
-    padding: 92px 0;
+    padding: 64px 0;
     border-top: 5px solid var(--red);
     border-bottom: 5px solid var(--deep-navy);
 }
