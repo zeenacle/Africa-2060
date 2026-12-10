@@ -110,6 +110,59 @@ test("frontend routes, assets, redirects, security boundaries, and zero Reciproc
     assert.ok(aboutHtml.includes(founder), `Missing founder ${founder}`);
   }
 
+  // Organogram page governance & institutional structure verification
+  const workHtml = await (await fetch(`${BASE}/work/`)).text();
+  for (const requiredText of [
+    "Zeenacle Network",
+    "ASTI Governing Board",
+    "22 Members Total",
+    "Senate Council",
+    "15 Members",
+    "Senate President",
+    "Deputy Senate President",
+    "Senate Clerk",
+    "Board of Trustees",
+    "7 Members",
+    "Chairperson",
+    "Vice-Chairperson",
+    "Secretary",
+    "Director of Programmes",
+    "Director of Operations &amp; Administration",
+    "Director of Finance &amp; Compliance",
+    "Director of Strategy, Partnerships &amp; Resource Mobilisation",
+    "Director of Communications &amp; Public Engagement",
+    "Sustainable Development",
+    "The 100 Million Jobs Mission",
+    "Not a Seventh Programme",
+    "Finance &amp; Accounting",
+    "Legal &amp; Compliance",
+    "Human Resources",
+    "Monitoring, Evaluation &amp; Learning (MEL)",
+    "Communications &amp; Media",
+    "Technology &amp; Digital Systems",
+    "Administration &amp; Logistics",
+    "An Institutional Framework for Stewardship, Leadership and Delivery",
+    "A Coordinated Structure with Clear Lines of Responsibility",
+  ]) {
+    assert.ok(
+      workHtml.includes(requiredText),
+      `Missing required organogram text: ${requiredText}`,
+    );
+  }
+  for (const forbidden of [
+    /founder/i,
+    /agada/i,
+    /zinkur/i,
+    /jude jacob/i,
+    /david yakubu/i,
+    /job creation coordinator/i,
+  ]) {
+    assert.ok(
+      !forbidden.test(workHtml),
+      `Forbidden text matched on Organogram page: ${forbidden}`,
+    );
+  }
+
   // Assets load cleanly
   for (const asset of [
     "/styles.css",

@@ -1,4 +1,4 @@
-﻿/* =====================================================
+/* =====================================================
    ASTI â€” MAIN WEBSITE STYLESHEET
    Transforming Lives. Building Africa.
 ===================================================== */
@@ -1775,40 +1775,1074 @@ body > footer {
     font-size: 9px;
 }
 
-/* 19. ORGANOGRAM */
-.organogram-section { background: #f7f9fc; }
-.org-chart { max-width: 1180px; margin: 45px auto 0; display: flex; flex-direction: column; align-items: center; }
-.org-level { width: 100%; display: flex; justify-content: center; }
-.org-node { background: var(--white); border: 1px solid var(--border); border-top: 5px solid var(--navy); box-shadow: 0 12px 35px rgba(8,26,51,.08); text-align: center; }
-.org-node h3 { color: var(--navy); font-family: var(--font-heading); }
-.org-node-network, .org-node-board, .org-node-president { min-width: 300px; padding: 22px 28px; }
-.org-node-network { border-top-color: var(--red); }
-.org-node-board h3, .org-node-president h3, .org-node-network h3 { margin: 0; font-size: 28px; }
-.org-node-president { min-width: 250px; }
-.org-connector { width: 2px; height: 34px; background: #aebbd0; position: relative; }
-.org-connector::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 520px; height: 2px; transform: translateX(-50%); background: #aebbd0; }
-.org-connector-president { height: 42px; }
-.org-connector-president::before { width: min(1080px,92vw); }
-.org-programmes { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: stretch; gap: 10px; }
-.org-node-programme { min-height: 130px; padding: 18px 10px; display: flex; flex-direction: column; justify-content: center; }
-.org-node-programme h3 { margin: 0; font-size: 17px; line-height: 1.25; }
-.role-list { display: grid; gap: 18px; }
-.role-item { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; padding: 32px; border: 1px solid var(--border); background: var(--white); }
-.role-item h3 { color: var(--navy); font-family: var(--font-heading); font-size: 24px; }
-.role-item p { color: var(--muted); line-height: 1.85; }
-.coordinator-roles { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 10px; }
-.coordinator-roles article { padding: 22px; background: #f7f9fc; border-left: 3px solid var(--red); }
-.coordinator-roles h4 { color: var(--navy); margin-bottom: 8px; font-family: var(--font-heading); font-size: 18px; }
-.coordinator-roles p { font-size: 14px; line-height: 1.7; }
+/* 19. ORGANOGRAM & INSTITUTIONAL FRAMEWORK */
+.organogram-section {
+    background: var(--light);
+}
+
+.org-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.org-section-header .section-head {
+    margin-bottom: 0;
+}
+
+.org-chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.org-control-btn {
+    padding: 10px 16px;
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.org-control-btn:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.org-control-btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--border);
+}
+
+.org-control-btn-secondary:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+.org-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    padding: 14px 20px;
+    margin-bottom: 34px;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.org-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.org-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+}
+
+.org-swatch-network { background: var(--red); }
+.org-swatch-governance { background: var(--deep-navy); }
+.org-swatch-executive { background: var(--navy); }
+.org-swatch-programmes { background: var(--blue); }
+.org-swatch-support { background: #4a607a; }
+
+.org-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.org-tier {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.org-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    padding: 24px 26px;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(8, 26, 51, .05);
+}
+
+.org-card h3,
+.org-card h4 {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    line-height: 1.15;
+}
+
+.org-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.org-tier-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+.org-badge-governance { color: var(--deep-navy); }
+.org-badge-executive { color: var(--navy); }
+.org-badge-programmes { color: var(--blue); }
+.org-badge-support { color: #4a607a; }
+
+.org-count-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.org-card-summary {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* Tier 1: Zeenacle Network */
+.org-card-network {
+    width: min(680px, 100%);
+    border-top: 5px solid var(--red);
+    text-align: center;
+}
+
+.org-card-network .org-card-meta {
+    justify-content: center;
+}
+
+.org-card-network h3 {
+    font-size: 32px;
+}
+
+/* Connecting stems & branches */
+.org-stem {
+    position: relative;
+    width: 2px;
+    min-height: 36px;
+    background: #b7c4d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.org-stem-accountability,
+.org-stem-programmes,
+.org-stem-support {
+    min-height: 52px;
+}
+
+.org-stem-label {
+    position: relative;
+    white-space: nowrap;
+    padding: 4px 14px;
+    background: var(--light);
+    border: 1px solid #cfd9e6;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.org-branch-connector {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.org-branch-stem {
+    width: 2px;
+    height: 16px;
+    background: #b7c4d6;
+}
+
+.org-branch-bar {
+    height: 2px;
+    background: #b7c4d6;
+}
+
+.org-branch-two .org-branch-bar {
+    width: 50%;
+}
+
+.org-branch-five .org-branch-bar {
+    width: 82%;
+}
+
+/* Tier 2 & 3: Governing Board container + side-by-side Senate Council & Board of Trustees */
+.org-governance-frame {
+    width: 100%;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid #cbd6e6;
+    border-top: 6px solid var(--deep-navy);
+    box-shadow: 0 12px 32px rgba(8, 26, 51, .07);
+}
+
+.org-governance-header {
+    max-width: 760px;
+    margin: 0 auto 4px;
+    text-align: center;
+}
+
+.org-governance-header .org-card-meta {
+    justify-content: center;
+}
+
+.org-governance-header h3 {
+    color: var(--deep-navy);
+    font-family: var(--font-heading);
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.org-governance-bodies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.org-card-governance {
+    background: var(--light);
+    border-top: 4px solid var(--deep-navy);
+    box-shadow: none;
+}
+
+.org-card-trustees {
+    border-top-color: var(--red);
+}
+
+.org-card-governance h4 {
+    font-size: 26px;
+}
+
+.org-seat-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.org-seat-breakdown-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.org-seat-breakdown > div {
+    padding: 12px 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.org-seat-breakdown strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--navy);
+    line-height: 1.1;
+}
+
+.org-seat-breakdown span {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.35;
+}
+
+.org-seat-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.org-governance-footer {
+    margin-top: 22px;
+    padding: 14px 18px;
+    background: var(--deep-navy);
+    color: rgba(255, 255, 255, .9);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.org-governance-footer strong {
+    color: var(--cream);
+}
+
+/* Tier 4: President */
+.org-card-president {
+    width: min(640px, 100%);
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    border-top: 5px solid var(--red);
+    color: var(--white);
+    text-align: center;
+}
+
+.org-card-president .org-card-meta {
+    justify-content: center;
+}
+
+.org-card-president .org-badge-executive {
+    color: var(--cream);
+}
+
+.org-card-president h3 {
+    color: var(--white);
+    font-size: 32px;
+}
+
+.org-card-president .org-card-summary {
+    color: #d0dbea;
+}
+
+.org-card-president .org-details {
+    border-top-color: rgba(255, 255, 255, .18);
+    text-align: left;
+}
+
+.org-card-president .org-details summary {
+    color: var(--cream);
+}
+
+.org-card-president .org-compact-list li {
+    color: #d9e3f0;
+}
+
+/* Tier 5: Central Executive Leadership */
+.org-tier-block,
+.org-programmes-frame,
+.org-support-frame {
+    width: 100%;
+}
+
+.org-tier-caption {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.org-tier-caption h3 {
+    margin-top: 4px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 26px;
+}
+
+.org-tier-subnote {
+    max-width: 700px;
+    margin: 6px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.org-executive-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.org-card-director {
+    padding: 20px 18px;
+    border-top: 4px solid var(--navy);
+}
+
+.org-card-director-programmes {
+    border-top-color: var(--blue);
+    background: #fcfdff;
+}
+
+.org-dir-index {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--red);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.org-card-director h4 {
+    font-size: 19px;
+    line-height: 1.22;
+}
+
+.org-card-director .org-card-summary {
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* Tier 6: Directorate of Programmes */
+.org-programmes-frame {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid #cbd6e6;
+    border-top: 5px solid var(--blue);
+}
+
+.org-programmes-six {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.org-card-programme {
+    padding: 20px;
+    background: var(--light);
+    border-top: 4px solid var(--blue);
+    box-shadow: none;
+}
+
+.org-card-programme-anchor {
+    border-top-color: var(--red);
+}
+
+.org-prog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.org-prog-num {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--red);
+}
+
+.org-prog-role {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.org-card-programme h4 {
+    font-size: 21px;
+}
+
+.org-mission-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 9px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+/* Flagship 100 Million Jobs Mission callout inside organogram */
+.org-mission-callout {
+    margin-top: 24px;
+    padding: 28px 30px;
+    background: var(--deep-navy);
+    color: var(--white);
+    border-left: 6px solid var(--red);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.org-mission-eyebrow {
+    display: inline-block;
+    color: var(--cream);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.org-mission-callout h4 {
+    margin: 8px 0 10px;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.org-mission-callout p {
+    color: #d0dbea;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.org-mission-callout p strong {
+    color: var(--white);
+}
+
+.org-mission-contrib-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--cream);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.org-mission-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.org-mission-pills span {
+    padding: 6px 11px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.org-mission-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    border-bottom: 1px solid rgba(241, 229, 198, .55);
+    padding-bottom: 3px;
+}
+
+.org-mission-link:hover {
+    color: var(--white);
+    border-color: var(--white);
+}
+
+/* Tier 7: Shared Support Functions */
+.org-support-frame {
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid #4a607a;
+}
+
+.org-support-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.org-support-item {
+    padding: 16px 18px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+}
+
+.org-support-item h4 {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.org-support-item span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Expandable details inside chart cards */
+.org-details {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.org-details summary {
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--blue);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.org-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.org-details summary::after {
+    content: "+";
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.org-details[open] summary::after {
+    content: "−";
+}
+
+.org-details-body {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.org-subhead {
+    margin: 10px 0 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+.org-compact-list {
+    padding-left: 16px;
+    display: grid;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.org-secretariat-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--white);
+    border-left: 3px solid var(--blue);
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.org-role-dl {
+    display: grid;
+    gap: 8px;
+}
+
+.org-role-dl dt {
+    font-weight: 800;
+    font-size: 11px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.org-role-dl dd {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.org-anchor-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.org-anchor-link:hover {
+    color: var(--navy);
+}
+
+/* Quick Jump Bar */
+.org-toc-band {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.org-toc-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.org-toc-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--red);
+    flex-shrink: 0;
+}
+
+.org-toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+}
+
+.org-toc-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.org-toc-links a:hover {
+    color: var(--red);
+}
+
+/* Authoritative Institutional Narrative Sections */
+.narrative-section {
+    background: var(--white);
+    padding: 84px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.narrative-band-light {
+    background: var(--light);
+}
+
+.narrative-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, .82fr) minmax(0, 1.38fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.narrative-heading h2 {
+    margin-top: 10px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.1;
+}
+
+.narrative-prose p {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.narrative-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.governance-summary-table {
+    width: 100%;
+    margin-top: 26px;
+    border-collapse: collapse;
+    background: var(--light);
+    border: 1px solid var(--border);
+}
+
+.governance-summary-table th,
+.governance-summary-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.governance-summary-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.governance-summary-table td:last-child,
+.governance-summary-table th:last-child {
+    text-align: right;
+}
+
+.governance-summary-table tfoot th,
+.governance-summary-table tfoot td {
+    background: var(--white);
+    color: var(--navy);
+    border-bottom: 0;
+}
+
+.governance-narrative-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 52px;
+}
+
+.governance-body-essay {
+    padding: 34px 32px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+}
+
+.governance-body-essay:nth-child(2) {
+    border-top-color: var(--red);
+}
+
+.governance-body-essay h3 {
+    margin-top: 8px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 30px;
+}
+
+.essay-subtitle {
+    margin: 6px 0 18px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.governance-body-essay p:not(.essay-subtitle) {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+}
+
+.governance-body-essay p:last-child {
+    margin-bottom: 0;
+}
+
+.directorate-essays {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 46px;
+}
+
+.directorate-essay {
+    padding: 28px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+}
+
+.directorate-essay:first-child {
+    grid-column: 1 / -1;
+    border-left-color: var(--blue);
+}
+
+.directorate-essay h3 {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.directorate-essay p {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.programme-essays {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 46px;
+}
+
+.programme-essay {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+}
+
+.programme-essay:last-child {
+    border-top-color: var(--red);
+}
+
+.programme-essay-num {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    color: var(--red);
+}
+
+.programme-essay h3 {
+    margin: 6px 0 14px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 26px;
+}
+
+.programme-essay p {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+}
+
+.programme-essay p:last-child {
+    margin-bottom: 0;
+}
+
+/* Flagship 100 Million Jobs Mission Narrative Band */
+.mission-narrative-band {
+    background: var(--navy);
+    color: var(--white);
+    padding: 92px 0;
+    border-top: 5px solid var(--red);
+    border-bottom: 5px solid var(--deep-navy);
+}
+
+.mission-narrative-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, .82fr) minmax(0, 1.38fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.mission-narrative-lead h2 {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.06;
+}
+
+.mission-narrative-sub {
+    margin-top: 12px;
+    color: var(--cream);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.mission-home-box {
+    margin-top: 26px;
+    padding: 24px;
+    background: var(--deep-navy);
+    border-left: 4px solid var(--red);
+}
+
+.mission-box-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cream);
+}
+
+.mission-box-label-spaced {
+    margin-top: 18px;
+}
+
+.mission-home-box strong {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--white);
+}
+
+.mission-home-box ul {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    color: #d0dbea;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mission-narrative-prose p {
+    color: #dfe7f2;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.mission-narrative-prose p:last-child {
+    margin-bottom: 0;
+}
+
+/* Shared Support Narrative Essays */
+.support-essays {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 44px;
+}
+
+.support-essay {
+    padding: 24px 26px;
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-top: 3px solid #4a607a;
+}
+
+.support-essay h3 {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.support-essay p {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.85;
+}
 
 /* 20. RESPONSIVE STYLES */
 @media (max-width: 1100px) {
     .nav-wrap nav { gap: 14px; }
     .programme-grid, .programmes-grid-six { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .focus-grid { grid-template-columns: repeat(3,1fr); }
-    .org-programmes { grid-template-columns: repeat(3,1fr); }
-    .org-connector-president::before { width: 66%; }
     .impact-columns { grid-template-columns: repeat(2,1fr); }
+    .org-executive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .org-support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org-branch-five .org-branch-bar { width: 68%; }
 }
 
 @media (max-width: 900px) {
@@ -1822,11 +2856,24 @@ body > footer {
     .purpose-grid, .intro-grid, .article-split, .article-split.reverse, .founders-preview-grid, .content-layout { grid-template-columns: 1fr; }
     .article-split.reverse .article-copy { order: 2; }
     .article-split.reverse img { order: 1; }
-    .programme-grid, .programmes-grid-six, .focus-grid, .coordinator-roles { grid-template-columns: repeat(2,1fr); }
+    .programme-grid, .programmes-grid-six, .focus-grid { grid-template-columns: repeat(2,1fr); }
     .visual-showcase { grid-template-columns: 1fr 1fr; }
     .showcase-large { grid-column: 1/-1; }
     .footer-grid { grid-template-columns: repeat(2,1fr); }
-    .role-item { grid-template-columns: 1fr; }
+    .org-section-header { flex-direction: column; align-items: flex-start; }
+    .org-governance-bodies,
+    .org-mission-callout,
+    .narrative-grid,
+    .governance-narrative-split,
+    .directorate-essays,
+    .programme-essays,
+    .mission-narrative-grid,
+    .support-essays { grid-template-columns: 1fr; }
+    .org-executive-grid,
+    .org-programmes-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org-branch-connector { height: 22px; }
+    .org-branch-bar { display: none; }
+    .org-branch-stem { height: 22px; }
 }
 
 @media (max-width: 600px) {
@@ -1834,16 +2881,17 @@ body > footer {
     .topline .container { min-height: 30px; }
     .nav-wrap { min-height: 72px; }
     .nav-wrap nav { top: 72px; }
-    .page-hero, main > section, .partnership-section { padding-top: 55px; padding-bottom: 55px; }
+    .page-hero, main > section, .partnership-section, .narrative-section, .mission-narrative-band { padding-top: 52px; padding-bottom: 52px; }
     .page-hero h1, .programme-hero h1 { font-size: 38px; }
-    .form-grid, .impact-columns, .programme-grid, .programmes-grid-six, .focus-grid, .visual-showcase, .work-list, .org-programmes, .coordinator-roles, .footer-grid { grid-template-columns: 1fr; }
+    .form-grid, .impact-columns, .programme-grid, .programmes-grid-six, .focus-grid, .visual-showcase, .work-list, .footer-grid,
+    .org-executive-grid, .org-programmes-six, .org-support-grid { grid-template-columns: 1fr; }
     .purpose-grid { gap: 35px; }
     .work-list, .impact-columns, .focus-grid { border-left: 0; }
-    .org-node-network, .org-node-board, .org-node-president { min-width: 220px; max-width: 90%; }
-    .org-node-board h3, .org-node-president h3, .org-node-network h3 { font-size: 23px; }
-    .org-connector::before, .org-connector-president::before { display: none; }
-    .org-node-programme { min-height: 100px; width: 100%; }
-    .role-item { padding: 24px; }
+    .org-governance-frame, .org-programmes-frame, .org-support-frame { padding: 18px; }
+    .org-seat-breakdown, .org-seat-breakdown-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org-stem-label { white-space: normal; text-align: center; max-width: calc(100vw - 48px); }
+    .org-mission-callout { padding: 22px 20px; }
+    .governance-body-essay, .directorate-essay, .programme-essay, .support-essay { padding: 22px 20px; }
     .showcase-large { grid-column: auto; }
     .showcase-item { min-height: 280px; }
     .article-intro, .article-split, .section-head { gap: 28px; }

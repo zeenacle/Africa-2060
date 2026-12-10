@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ASTI Organogram — Governance, executive leadership and six programme coordinators connecting Zeenacle Network, the Governing Board and the President.">
+  <meta name="description" content="ASTI Organogram and Institutional Governance Framework — Zeenacle Network, the 22-member Governing Board (Senate Council and Board of Trustees), the President, Central Executive Leadership, six Programmes, the 100 Million Jobs Mission and shared institutional functions.">
   <title>Organogram | ASTI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,13 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body data-page="work">
-  <div class="topline"><div class="container"><span>AN INDEPENDENT PAN-AFRICAN DEVELOPMENT INITIATIVE</span><span>Transforming Lives. Building Africa.</span></div></div>
+  <div class="topline">
+    <div class="container">
+      <span>AN INDEPENDENT PAN-AFRICAN DEVELOPMENT INITIATIVE</span>
+      <span>Transforming Lives. Building Africa.</span>
+    </div>
+  </div>
+
   <header>
     <div class="container nav-wrap">
       <a href="/" class="brand"><img class="brand-logo" src="/assets/asti-logo.png" alt="ASTI"></a>
@@ -29,90 +35,807 @@
       </nav>
     </div>
   </header>
+
   <main>
+    <!-- PAGE HERO -->
     <div class="page-hero">
       <div class="container">
-        <div class="eyebrow" style="color:#ffadb2">Governance &amp; leadership</div>
+        <div class="eyebrow" style="color:#ffadb2">Institutional Structure &amp; Governance</div>
         <h1>ASTI Organogram</h1>
-        <p>A clear structure of stewardship, executive leadership and programme delivery for the African STI Transformation Initiative.</p>
+        <p>An institutional framework for stewardship, deliberation, executive leadership and coordinated programme delivery across Africa.</p>
       </div>
     </div>
 
-    <section class="organogram-section">
+    <!-- VISUAL ORGANOGRAM DIAGRAM -->
+    <section class="organogram-section" id="organogram-diagram">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Organisational structure</div>
-          <h2>Leadership from vision to delivery</h2>
-          <p class="lead">The structure connects strategic direction, accountability and delivery across all six programme areas.</p>
+        <div class="org-section-header">
+          <div class="section-head">
+            <div class="eyebrow">Organisational Chart</div>
+            <h2>Institutional Hierarchy</h2>
+            <p class="lead">Reporting lines and governance relationships connecting Zeenacle Network, the 22-member Governing Board, the President, Central Executive Leadership, the Directorate of Programmes and shared institutional support functions.</p>
+          </div>
+          <div class="org-chart-controls" aria-label="Organogram detail controls">
+            <button type="button" class="org-control-btn" id="orgExpandAll" aria-pressed="false">Expand all offices</button>
+            <button type="button" class="org-control-btn org-control-btn-secondary" id="orgCollapseAll">Collapse all</button>
+          </div>
         </div>
 
-        <div class="org-chart" aria-label="ASTI organisational chart">
-          <div class="org-level org-level-top">
-            <div class="org-node org-node-network"><h3>Zeenacle Network</h3></div>
-          </div>
-          <div class="org-connector" aria-hidden="true"></div>
+        <div class="org-legend" aria-label="Organisational layer key">
+          <span class="org-legend-item"><i class="org-swatch org-swatch-network"></i>Institutional Network</span>
+          <span class="org-legend-item"><i class="org-swatch org-swatch-governance"></i>Governance (22 Members)</span>
+          <span class="org-legend-item"><i class="org-swatch org-swatch-executive"></i>Executive Leadership</span>
+          <span class="org-legend-item"><i class="org-swatch org-swatch-programmes"></i>Programme Delivery (6 Programmes)</span>
+          <span class="org-legend-item"><i class="org-swatch org-swatch-support"></i>Shared Support Functions</span>
+        </div>
 
-          <div class="org-level">
-            <div class="org-node org-node-board"><h3>Governing Board</h3></div>
-          </div>
-          <div class="org-connector" aria-hidden="true"></div>
+        <div class="org-tree" aria-label="ASTI institutional organisational chart">
 
-          <div class="org-level">
-            <div class="org-node org-node-president"><h3>President</h3></div>
+          <!-- TIER 1: ZEENACLE NETWORK -->
+          <div class="org-tier org-tier-network">
+            <article class="org-card org-card-network">
+              <div class="org-card-meta">
+                <span class="org-tier-badge">Institutional Network</span>
+              </div>
+              <h3>Zeenacle Network</h3>
+              <p class="org-card-summary">Overarching institutional network providing ASTI's founding institutional mandate, values and long-term strategic alignment.</p>
+              <details class="org-details">
+                <summary>View institutional role</summary>
+                <div class="org-details-body">
+                  <p>Provides the wider institutional foundation and continuity within which ASTI operates, without replacing ASTI's internal governance or executive administration.</p>
+                  <a class="org-anchor-link" href="#narrative-zeenacle">Read full narrative ↓</a>
+                </div>
+              </details>
+            </article>
           </div>
-          <div class="org-connector org-connector-president" aria-hidden="true"></div>
 
-          <div class="org-level org-programmes">
-            <article class="org-node org-node-programme"><a href="/programmes/youth-empowerment/"><h3>Youth Empowerment Coordinator</h3></a></article>
-            <article class="org-node org-node-programme"><a href="/programmes/entrepreneurship-innovation/"><h3>Entrepreneurship &amp; Innovation Coordinator</h3></a></article>
-            <article class="org-node org-node-programme"><a href="/programmes/economic-development/"><h3>Economic Development Coordinator</h3></a></article>
-            <article class="org-node org-node-programme"><a href="/programmes/leadership-development/"><h3>Leadership Development Coordinator</h3></a></article>
-            <article class="org-node org-node-programme"><a href="/programmes/strategic-partnership/"><h3>Strategic Partnership Coordinator</h3></a></article>
-            <article class="org-node org-node-programme"><a href="/programmes/job-creation/"><h3>Job Creation Coordinator</h3></a></article>
+          <div class="org-stem" aria-hidden="true"></div>
+
+          <!-- TIER 2 & 3: ASTI GOVERNING BOARD (22 MEMBERS) WITH PARALLEL CONSTITUENT BODIES -->
+          <section class="org-governance-frame" aria-labelledby="governing-board-heading">
+            <div class="org-governance-header">
+              <div class="org-card-meta">
+                <span class="org-tier-badge org-badge-governance">Principal Governance Structure</span>
+                <span class="org-count-pill">22 Members Total</span>
+              </div>
+              <h3 id="governing-board-heading">ASTI Governing Board</h3>
+              <p class="org-card-summary">Collective governance authority uniting two complementary constituent bodies: the Senate Council (15 members) and the Board of Trustees (7 members).</p>
+            </div>
+
+            <div class="org-branch-connector org-branch-two" aria-hidden="true">
+              <span class="org-branch-stem"></span>
+              <span class="org-branch-bar"></span>
+            </div>
+
+            <div class="org-governance-bodies">
+              <!-- A. SENATE COUNCIL (15 MEMBERS) -->
+              <article class="org-card org-card-governance">
+                <div class="org-card-meta">
+                  <span class="org-tier-badge org-badge-governance">Constituent Body A</span>
+                  <span class="org-count-pill">15 Members</span>
+                </div>
+                <h4>Senate Council</h4>
+                <p class="org-card-summary">Institutional deliberation, policy guidance, strategic counsel and multidisciplinary professional representation.</p>
+
+                <div class="org-seat-breakdown" aria-label="Senate Council composition">
+                  <div><strong>1</strong><span>Senate President</span></div>
+                  <div><strong>1</strong><span>Deputy Senate President</span></div>
+                  <div><strong>13</strong><span>Other Council Members</span></div>
+                </div>
+                <p class="org-seat-note">The Senate President and Deputy Senate President are elected from within the 15-member Council and are not additional seats.</p>
+
+                <details class="org-details">
+                  <summary>Composition, expertise &amp; responsibilities</summary>
+                  <div class="org-details-body">
+                    <p class="org-subhead">Collective Areas of Expertise</p>
+                    <ul class="org-compact-list">
+                      <li>Governance, Law and Public Policy</li>
+                      <li>Academia, Research and Education</li>
+                      <li>Business, Entrepreneurship and Investment</li>
+                      <li>Youth Development and Social Impact</li>
+                      <li>Economic and Sustainable Development</li>
+                      <li>Civil Society and Community Development</li>
+                      <li>Pan-African Affairs and International Cooperation</li>
+                    </ul>
+                    <p class="org-subhead">Core Responsibilities</p>
+                    <ul class="org-compact-list">
+                      <li>Deliberate on institutional policies and strategic proposals.</li>
+                      <li>Provide professional advice and institutional guidance.</li>
+                      <li>Review institutional priorities and recommend appropriate action.</li>
+                      <li>Contribute to institutional accountability and development.</li>
+                      <li>Provide a platform for diverse expertise and stakeholder perspectives.</li>
+                    </ul>
+                    <div class="org-secretariat-note">
+                      <strong>Secretariat Support — Senate Clerk:</strong> Provides administrative secretariat support, records proceedings, maintains resolutions and handles official correspondence. Not an additional Council seat.
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <!-- B. BOARD OF TRUSTEES (7 MEMBERS) -->
+              <article class="org-card org-card-governance org-card-trustees">
+                <div class="org-card-meta">
+                  <span class="org-tier-badge org-badge-governance">Constituent Body B</span>
+                  <span class="org-count-pill">7 Members</span>
+                </div>
+                <h4>Board of Trustees</h4>
+                <p class="org-card-summary">Fiduciary oversight, institutional protection, governance integrity, asset stewardship and long-term sustainability.</p>
+
+                <div class="org-seat-breakdown org-seat-breakdown-four" aria-label="Board of Trustees composition">
+                  <div><strong>1</strong><span>Chairperson</span></div>
+                  <div><strong>1</strong><span>Vice-Chairperson</span></div>
+                  <div><strong>1</strong><span>Secretary</span></div>
+                  <div><strong>4</strong><span>Other Trustees</span></div>
+                </div>
+                <p class="org-seat-note">Total: 7 Trustees exercising collective institutional oversight and fiduciary stewardship.</p>
+
+                <details class="org-details">
+                  <summary>Officer roles &amp; responsibilities</summary>
+                  <div class="org-details-body">
+                    <dl class="org-role-dl">
+                      <dt>Chairperson</dt>
+                      <dd>Leads the Board of Trustees, presides over its meetings, guides governance decisions and ensures effective oversight.</dd>
+                      <dt>Vice-Chairperson</dt>
+                      <dd>Supports the Chairperson and assumes the Chairperson's responsibilities when necessary.</dd>
+                      <dt>Secretary</dt>
+                      <dd>Maintains official records, meeting minutes, resolutions and governance correspondence, and coordinates administrative documentation.</dd>
+                      <dt>Trustees</dt>
+                      <dd>Exercise collective institutional oversight, protect ASTI's purpose and assets, review governance matters and safeguard institutional continuity and reputation.</dd>
+                    </dl>
+                  </div>
+                </details>
+              </article>
+            </div>
+
+            <div class="org-governance-footer">
+              <span><strong>Complementary Governance Mandate:</strong> Deliberation &amp; policy counsel (Senate Council) paired with fiduciary stewardship &amp; institutional protection (Board of Trustees) — collectively <strong>22 Governing Board members</strong>.</span>
+            </div>
+          </section>
+
+          <div class="org-stem org-stem-accountability" aria-hidden="true">
+            <span class="org-stem-label">Accountable to the Governing Board collectively</span>
+          </div>
+
+          <!-- TIER 4: PRESIDENT -->
+          <div class="org-tier org-tier-president">
+            <article class="org-card org-card-president">
+              <div class="org-card-meta">
+                <span class="org-tier-badge org-badge-executive">Chief Executive Leader</span>
+              </div>
+              <h3>President</h3>
+              <p class="org-card-summary">Chief executive leader of ASTI. Translates Governing Board-approved strategic direction into institutional administration, operations and measurable outcomes.</p>
+              <details class="org-details">
+                <summary>View executive responsibilities</summary>
+                <div class="org-details-body">
+                  <ul class="org-compact-list">
+                    <li>Provides overall executive leadership across ASTI.</li>
+                    <li>Implements the strategic direction approved by the Governing Board.</li>
+                    <li>Oversees institutional operations and organisational performance.</li>
+                    <li>Represents ASTI before external institutions and stakeholders.</li>
+                    <li>Coordinates executive leadership and institutional resources.</li>
+                    <li>Ensures accountability for organisational results.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+          </div>
+
+          <div class="org-branch-connector org-branch-five" aria-hidden="true">
+            <span class="org-branch-stem"></span>
+            <span class="org-branch-bar"></span>
+          </div>
+
+          <!-- TIER 5: CENTRAL EXECUTIVE LEADERSHIP (5 DIRECTORATES) -->
+          <section class="org-tier-block" aria-labelledby="executive-leadership-heading">
+            <div class="org-tier-caption">
+              <span class="org-tier-badge org-badge-executive">Central Executive Leadership</span>
+              <h3 id="executive-leadership-heading">Five Executive Directorates</h3>
+            </div>
+
+            <div class="org-executive-grid">
+              <article class="org-card org-card-director org-card-director-programmes">
+                <span class="org-dir-index">01</span>
+                <h4>Director of Programmes</h4>
+                <p class="org-card-summary">Coordinates all six ASTI programmes, supervises Programme Coordinators and oversees delivery and reporting.</p>
+                <details class="org-details">
+                  <summary>Office remit</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Coordinates all six ASTI programmes.</li>
+                      <li>Supervises Programme Coordinators.</li>
+                      <li>Oversees programme planning, implementation, performance and reporting.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-director">
+                <span class="org-dir-index">02</span>
+                <h4>Director of Operations &amp; Administration</h4>
+                <p class="org-card-summary">Oversees internal systems, organisational administration, human resources and logistics.</p>
+                <details class="org-details">
+                  <summary>Office remit</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Oversees organisational operations and administration.</li>
+                      <li>Coordinates human resources, logistics and internal administrative systems.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-director">
+                <span class="org-dir-index">03</span>
+                <h4>Director of Finance &amp; Compliance</h4>
+                <p class="org-card-summary">Oversees financial management, budgeting, internal controls and legal and regulatory compliance.</p>
+                <details class="org-details">
+                  <summary>Office remit</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Oversees financial management, budgeting, accounting and internal controls.</li>
+                      <li>Coordinates legal and regulatory compliance.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-director">
+                <span class="org-dir-index">04</span>
+                <h4>Director of Strategy, Partnerships &amp; Resource Mobilisation</h4>
+                <p class="org-card-summary">Leads institutional strategy, strategic relationships, grants, funding opportunities and partnerships.</p>
+                <details class="org-details">
+                  <summary>Office remit</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Leads institutional strategy and strategic relationships.</li>
+                      <li>Coordinates grants, funding opportunities, partnerships and resource mobilisation.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-director">
+                <span class="org-dir-index">05</span>
+                <h4>Director of Communications &amp; Public Engagement</h4>
+                <p class="org-card-summary">Oversees institutional communications, media, public relations, visibility and public engagement.</p>
+                <details class="org-details">
+                  <summary>Office remit</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Oversees institutional communications, media, public relations and public engagement.</li>
+                      <li>Manages institutional visibility and communications strategy.</li>
+                    </ul>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </section>
+
+          <div class="org-stem org-stem-programmes" aria-hidden="true">
+            <span class="org-stem-label">Directly supervised by the Director of Programmes</span>
+          </div>
+
+          <!-- TIER 6: DIRECTORATE OF PROGRAMMES (6 PROGRAMME COORDINATORS) -->
+          <section class="org-programmes-frame" aria-labelledby="directorate-programmes-heading">
+            <div class="org-tier-caption">
+              <span class="org-tier-badge org-badge-programmes">Directorate of Programmes</span>
+              <h3 id="directorate-programmes-heading">Six Programme Coordinators</h3>
+            </div>
+
+            <div class="org-programmes-six">
+              <article class="org-card org-card-programme">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">01</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Youth Empowerment</h4>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Youth development and empowerment.</li>
+                      <li>Skills development and employability.</li>
+                      <li>Mentorship and youth participation.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="/programmes/youth-empowerment/">Explore programme →</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-programme">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">02</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Entrepreneurship &amp; Innovation</h4>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Entrepreneurship and enterprise development.</li>
+                      <li>Startup support.</li>
+                      <li>Innovation and business development.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="/programmes/entrepreneurship-innovation/">Explore programme →</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-programme">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">03</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Economic Development</h4>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Economic opportunities and productive activities.</li>
+                      <li>Local industry and enterprise growth.</li>
+                      <li>Economic advancement.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="/programmes/economic-development/">Explore programme →</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-programme">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">04</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Leadership Development</h4>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Leadership capacity development.</li>
+                      <li>Mentorship and ethical leadership.</li>
+                      <li>Institutional and community leadership.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="/programmes/leadership-development/">Explore programme →</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-programme">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">05</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Strategic Partnership</h4>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Strategic institutional collaboration.</li>
+                      <li>Partnership development.</li>
+                      <li>Stakeholder coordination.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="/programmes/strategic-partnership/">Explore programme →</a>
+                  </div>
+                </details>
+              </article>
+
+              <article class="org-card org-card-programme org-card-programme-anchor">
+                <div class="org-prog-top">
+                  <span class="org-prog-num">06</span>
+                  <span class="org-prog-role">Programme Coordinator</span>
+                </div>
+                <h4>Sustainable Development</h4>
+                <span class="org-mission-tag">Home of 100M Jobs Mission</span>
+                <details class="org-details">
+                  <summary>Focus areas</summary>
+                  <div class="org-details-body">
+                    <ul class="org-compact-list">
+                      <li>Sustainable development interventions.</li>
+                      <li>Long-term development outcomes.</li>
+                      <li>Sustainable and inclusive progress.</li>
+                    </ul>
+                    <a class="org-anchor-link" href="#narrative-sustainable-development">Read programme mandate ↓</a>
+                  </div>
+                </details>
+              </article>
+            </div>
+
+            <!-- FLAGSHIP INSTITUTIONAL MISSION BANNER (NOT A SEVENTH PROGRAMME) -->
+            <div class="org-mission-callout" role="region" aria-labelledby="mission-chart-heading">
+              <div class="org-mission-callout-main">
+                <span class="org-mission-eyebrow">Flagship Institutional Mission · Not a Seventh Programme</span>
+                <h4 id="mission-chart-heading">The 100 Million Jobs Mission</h4>
+                <p>Facilitating the creation of 100 million employment opportunities across Africa. Situated within the <strong>Sustainable Development Programme</strong> as its principal programme home, supported through coordinated cross-programme delivery.</p>
+              </div>
+              <div class="org-mission-contributors">
+                <span class="org-mission-contrib-label">Cross-Programme Contributions</span>
+                <div class="org-mission-pills">
+                  <span>Youth Empowerment</span>
+                  <span>Entrepreneurship &amp; Innovation</span>
+                  <span>Economic Development</span>
+                  <span>Strategic Partnership</span>
+                </div>
+                <a class="org-mission-link" href="#narrative-jobs-mission">Read the full mission statement ↓</a>
+              </div>
+            </div>
+          </section>
+
+          <div class="org-stem org-stem-support" aria-hidden="true">
+            <span class="org-stem-label">Institutional services supporting executive directorates and programme delivery</span>
+          </div>
+
+          <!-- TIER 7: SHARED CORPORATE & INSTITUTIONAL SUPPORT FUNCTIONS -->
+          <section class="org-support-frame" aria-labelledby="support-functions-heading">
+            <div class="org-tier-caption">
+              <span class="org-tier-badge org-badge-support">Shared Corporate &amp; Institutional Support Layer</span>
+              <h3 id="support-functions-heading">Seven Shared Support Functions</h3>
+              <p class="org-tier-subnote">Shared institutional capabilities integrated across executive directorates and programme operations rather than standalone directorates.</p>
+            </div>
+
+            <div class="org-support-grid">
+              <article class="org-support-item">
+                <h4>Finance &amp; Accounting</h4>
+                <span>Connected to Finance &amp; Compliance</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Legal &amp; Compliance</h4>
+                <span>Connected to Finance &amp; Compliance</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Human Resources</h4>
+                <span>Connected to Operations &amp; Administration</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Monitoring, Evaluation &amp; Learning (MEL)</h4>
+                <span>Connected to Programmes &amp; Strategy</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Communications &amp; Media</h4>
+                <span>Connected to Communications &amp; Public Engagement</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Technology &amp; Digital Systems</h4>
+                <span>Connected to Operations &amp; Programmes</span>
+              </article>
+              <article class="org-support-item">
+                <h4>Administration &amp; Logistics</h4>
+                <span>Connected to Operations &amp; Administration</span>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTITUTIONAL FRAMEWORK QUICK NAVIGATION -->
+    <nav class="org-toc-band" aria-label="Institutional framework sections">
+      <div class="container org-toc-inner">
+        <span class="org-toc-label">Institutional Framework</span>
+        <div class="org-toc-links">
+          <a href="#narrative-overview">Overview</a>
+          <a href="#narrative-zeenacle">Zeenacle Network</a>
+          <a href="#narrative-governing-board">Governing Board</a>
+          <a href="#narrative-president">President</a>
+          <a href="#narrative-executive">Executive Leadership</a>
+          <a href="#narrative-programmes">Six Programmes</a>
+          <a href="#narrative-jobs-mission">100 Million Jobs Mission</a>
+          <a href="#narrative-support">Support Functions</a>
+          <a href="#narrative-accountability">Accountability</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- NARRATIVE SECTION 1: INSTITUTIONAL STRUCTURE AND GOVERNANCE -->
+    <section class="narrative-section" id="narrative-overview">
+      <div class="container narrative-grid">
+        <div class="narrative-heading">
+          <div class="eyebrow">Institutional Structure &amp; Governance</div>
+          <h2>An Institutional Framework for Stewardship, Leadership and Delivery</h2>
+        </div>
+        <div class="narrative-prose">
+          <p>The African STI Transformation Initiative (ASTI) operates through an institutional framework designed to provide clear governance, responsible leadership and coordinated programme implementation. Its organisational structure reflects the understanding that sustainable development requires more than well-intentioned programmes; it requires institutions capable of providing direction, mobilising resources, maintaining accountability and translating long-term ambitions into measurable outcomes.</p>
+          <p>ASTI's structure brings together institutional oversight, policy deliberation, executive management and programme delivery within a coordinated system of responsibility. Each level has a defined purpose and operates within an established relationship with the others. This arrangement is intended to preserve institutional integrity while allowing the organisation to remain responsive, efficient and adaptable as its programmes and partnerships expand.</p>
+          <p>The structure is anchored by Zeenacle Network, under whose institutional framework ASTI was established. The Governing Board provides the institution's principal governance and oversight arrangement, while the President leads its executive administration. Beneath the executive leadership, the programme directorate coordinates the implementation of ASTI's development priorities through six dedicated programmes, supported by shared institutional functions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 2: ZEENACLE NETWORK -->
+    <section class="narrative-section narrative-band-light" id="narrative-zeenacle">
+      <div class="container narrative-grid">
+        <div class="narrative-heading">
+          <div class="eyebrow">Zeenacle Network</div>
+          <h2>Institutional Foundation and Strategic Alignment</h2>
+        </div>
+        <div class="narrative-prose">
+          <p>Zeenacle Network provides the overarching institutional foundation within which the African STI Transformation Initiative operates. It establishes the founding mandate, institutional values and long-term strategic context that guide the initiative's development and its contribution to the wider objectives of the Network.</p>
+          <p>The relationship between Zeenacle Network and ASTI provides institutional continuity while allowing ASTI to maintain a distinct development identity, programme focus and operational structure. Through this arrangement, ASTI is positioned to pursue its Pan-African development objectives within a broader institutional environment that supports long-term vision, responsible leadership and the development of sustainable institutions.</p>
+          <p>Zeenacle Network's position at the foundation of the organogram reflects its institutional relationship with ASTI. It does not replace the initiative's internal governance or executive management arrangements. ASTI's governing and executive structures remain responsible for their respective institutional functions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 3: THE GOVERNING BOARD (INCLUDING SENATE COUNCIL & BOARD OF TRUSTEES) -->
+    <section class="narrative-section" id="narrative-governing-board">
+      <div class="container">
+        <div class="narrative-grid">
+          <div class="narrative-heading">
+            <div class="eyebrow">The Governing Board</div>
+            <h2>Institutional Oversight, Deliberation and Accountability</h2>
+            <table class="governance-summary-table" aria-label="Governing Board membership summary">
+              <thead>
+                <tr>
+                  <th scope="col">Governance Body</th>
+                  <th scope="col">Members</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Senate Council</td>
+                  <td>15</td>
+                </tr>
+                <tr>
+                  <td>Board of Trustees</td>
+                  <td>7</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total Governing Board</th>
+                  <td><strong>22</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div class="narrative-prose">
+            <p>The Governing Board is the principal governance structure of ASTI. It provides the institutional oversight, policy guidance and accountability framework necessary to protect the initiative's purpose and ensure that its leadership and programmes remain aligned with its mandate.</p>
+            <p>The Governing Board comprises two complementary bodies: the Senate Council and the Board of Trustees. Together, these bodies provide a framework that combines broad institutional deliberation and professional perspectives with fiduciary responsibility, governance oversight and the protection of the institution's long-term interests.</p>
+            <p>The two bodies perform distinct but interconnected responsibilities. The Senate Council provides a forum for institutional deliberation, policy consideration and strategic counsel, drawing upon the knowledge and experience of its membership. The Board of Trustees provides stewardship and oversight, ensuring that ASTI's institutional resources, responsibilities and long-term interests are managed with integrity.</p>
+            <p>The Governing Board is responsible for providing direction at the governance level, reviewing institutional performance and ensuring that the executive leadership remains accountable for implementing approved institutional priorities. It is not intended to function as a day-to-day management team. Operational leadership rests with the President and the executive structure established beneath that office.</p>
+            <p>The combined membership of the Governing Board is twenty-two, comprising fifteen members of the Senate Council and seven members of the Board of Trustees.</p>
+          </div>
+        </div>
+
+        <div class="governance-narrative-split">
+          <article class="governance-body-essay" id="narrative-senate-council">
+            <div class="eyebrow">Constituent Governance Body · 15 Members</div>
+            <h3>The Senate Council</h3>
+            <p class="essay-subtitle">Institutional Deliberation, Policy Guidance and Professional Representation</p>
+            <p>The Senate Council serves as ASTI's principal deliberative and advisory body within the Governing Board. Its purpose is to bring together a breadth of professional knowledge, institutional experience and development perspectives that can inform the direction, policies and long-term priorities of the initiative.</p>
+            <p>The Council comprises fifteen members, including a Senate President and Deputy Senate President, who are elected from among its membership. Its composition is intended to reflect the multidisciplinary nature of Africa's development challenges and the range of expertise required to address them. This includes experience in governance, law and public policy; academia, research and education; business, entrepreneurship and investment; youth development and social impact; economic and sustainable development; civil society and community development; and Pan-African affairs and international cooperation.</p>
+            <p>Through its deliberations, the Senate Council considers matters relating to ASTI's institutional development, programme priorities, policy direction and strategic relationships. It provides a setting in which proposals can be examined, different perspectives considered and recommendations developed before matters requiring governance approval are presented through the appropriate institutional channels.</p>
+            <p>The Senate President provides leadership to the Council, presides over its proceedings and ensures that deliberations are conducted in an orderly and constructive manner. The Deputy Senate President supports this responsibility and assumes the President's duties when required. Other Council members contribute their professional judgement, participate in institutional deliberations and support the Council's responsibility to provide informed guidance.</p>
+            <p>The Senate Council is not an executive management department and does not directly supervise the daily operations of ASTI's programmes. Its contribution is exercised through deliberation, policy guidance, recommendations and its participation in the collective governance responsibilities of the Governing Board. Secretariat support is provided by the Senate Clerk, who maintains official proceedings, records, resolutions and correspondence.</p>
+          </article>
+
+          <article class="governance-body-essay" id="narrative-board-of-trustees">
+            <div class="eyebrow">Constituent Governance Body · 7 Members</div>
+            <h3>The Board of Trustees</h3>
+            <p class="essay-subtitle">Institutional Stewardship, Fiduciary Responsibility and Continuity</p>
+            <p>The Board of Trustees is entrusted with safeguarding the institutional interests and long-term continuity of the African STI Transformation Initiative. Its responsibilities extend beyond routine oversight to include the protection of ASTI's purpose, institutional assets, governance integrity and reputation.</p>
+            <p>Comprising seven members, the Board is structured around a Chairperson, Vice-Chairperson and Secretary, together with four other Trustees. This arrangement provides defined leadership for the Board while preserving collective responsibility for the discharge of its duties.</p>
+            <p>The Chairperson leads the Board's proceedings and provides direction for its governance responsibilities. The Vice-Chairperson supports the Chairperson and provides continuity of leadership when the Chairperson is unavailable. The Secretary maintains the Board's official records, resolutions, minutes and governance correspondence, ensuring that its decisions and proceedings are properly documented.</p>
+            <p>Collectively, the Trustees are responsible for exercising responsible stewardship over the institution. They provide oversight on matters relating to institutional continuity, governance compliance, the protection of assets and the preservation of ASTI's mandate. They also contribute to ensuring that significant institutional decisions are considered with appropriate regard for accountability, transparency and long-term sustainability.</p>
+            <p>The Board of Trustees works within the wider Governing Board framework alongside the Senate Council. While the Senate Council provides a forum for deliberation and professional guidance, the Trustees carry particular responsibility for institutional stewardship and fiduciary oversight. Neither body replaces the President's executive responsibility for the administration and daily operation of the initiative.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 4: THE PRESIDENT -->
+    <section class="narrative-section narrative-band-light" id="narrative-president">
+      <div class="container narrative-grid">
+        <div class="narrative-heading">
+          <div class="eyebrow">The President</div>
+          <h2>Executive Leadership and Institutional Administration</h2>
+        </div>
+        <div class="narrative-prose">
+          <p>The President is the chief executive leader of the African STI Transformation Initiative and is responsible for translating the institution's approved strategic direction into practical action. The office provides the central point of executive leadership through which ASTI's programmes, institutional functions, resources and external relationships are coordinated.</p>
+          <p>Working within the governance direction established by the Governing Board, the President leads the development and execution of institutional plans, oversees organisational performance and ensures that the initiative's activities remain consistent with its mission and objectives. The President is also responsible for maintaining an effective working relationship between the governance bodies, the executive leadership team and the wider programme structure.</p>
+          <p>As ASTI's principal executive representative, the President engages with public institutions, development organisations, private-sector actors, civil society and international partners. This responsibility includes advancing the initiative's institutional interests, building strategic relationships and representing its development priorities in relevant national, continental and international engagements.</p>
+          <p>The President provides leadership to the central executive structure and holds the executive directors accountable for the effective management of their respective responsibilities. Through this arrangement, institutional decisions are translated into coordinated programmes, operational systems and measurable development outcomes. The President remains accountable to the Governing Board for the overall performance and administration of the initiative.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 5: CENTRAL EXECUTIVE LEADERSHIP -->
+    <section class="narrative-section" id="narrative-executive">
+      <div class="container">
+        <div class="narrative-grid">
+          <div class="narrative-heading">
+            <div class="eyebrow">Central Executive Leadership</div>
+            <h2>Coordinating Institutional Priorities and Organisational Performance</h2>
+          </div>
+          <div class="narrative-prose">
+            <p>The central executive leadership structure provides the management capacity through which ASTI's institutional priorities are planned, coordinated and implemented. It brings together the principal executive functions required to manage the initiative as a coherent organisation rather than as a collection of independent programmes.</p>
+            <p>The executive structure operates under the leadership of the President and is organised around specialised directorates. Each directorate is responsible for a defined area of institutional administration, with its leadership expected to coordinate resources, establish appropriate internal processes and ensure that the work under its responsibility contributes to the overall objectives of ASTI.</p>
+          </div>
+        </div>
+
+        <div class="directorate-essays">
+          <article class="directorate-essay">
+            <h3>Director of Programmes</h3>
+            <p>The Director of Programmes is responsible for the coordination and performance of ASTI's six development programmes. The office provides the institutional link between executive leadership and programme implementation, ensuring that programme activities are aligned with the initiative's strategic priorities and delivered through coordinated plans. The Director supervises the Programme Coordinators, reviews implementation progress, coordinates programme resources and ensures that results, challenges and lessons are reported through the appropriate management channels.</p>
+          </article>
+
+          <article class="directorate-essay">
+            <h3>Director of Operations &amp; Administration</h3>
+            <p>The Director of Operations &amp; Administration oversees the internal systems and administrative arrangements required for the effective functioning of ASTI. This includes organisational administration, human resource coordination, logistics, operational planning and the development of appropriate internal procedures. The directorate is responsible for ensuring that the institution has the administrative capacity, personnel systems and operational support necessary to sustain its activities as its programmes and partnerships expand.</p>
+          </article>
+
+          <article class="directorate-essay">
+            <h3>Director of Finance &amp; Compliance</h3>
+            <p>The Director of Finance &amp; Compliance is responsible for maintaining sound financial management and ensuring that the institution's resources are administered in accordance with appropriate standards of accountability. The directorate oversees budgeting, accounting, financial reporting, internal controls and the monitoring of financial obligations. It also coordinates the institution's legal and regulatory compliance responsibilities, helping to ensure that ASTI operates within applicable requirements and maintains reliable financial and administrative records.</p>
+          </article>
+
+          <article class="directorate-essay">
+            <h3>Director of Strategy, Partnerships &amp; Resource Mobilisation</h3>
+            <p>The Director of Strategy, Partnerships &amp; Resource Mobilisation leads the development of strategic relationships and the mobilisation of resources required to advance ASTI's institutional and programme objectives. The directorate identifies opportunities for collaboration, develops relationships with public and private institutions, coordinates engagement with development partners and supports the preparation of funding proposals and resource mobilisation strategies. It also contributes to the continuous refinement of institutional priorities, ensuring that partnership development and resource acquisition remain connected to ASTI's long-term direction.</p>
+          </article>
+
+          <article class="directorate-essay">
+            <h3>Director of Communications &amp; Public Engagement</h3>
+            <p>The Director of Communications &amp; Public Engagement is responsible for how ASTI communicates its identity, work, priorities and impact to the public and its stakeholders. The directorate coordinates institutional communications, media relations, public information, publications and engagement activities. It works to maintain a consistent institutional voice, strengthen public understanding of ASTI's programmes and ensure that the initiative's work is communicated accurately and effectively across relevant platforms.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 6: DIRECTORATE OF PROGRAMMES -->
+    <section class="narrative-section narrative-band-light" id="narrative-programmes">
+      <div class="container">
+        <div class="narrative-grid">
+          <div class="narrative-heading">
+            <div class="eyebrow">Directorate of Programmes</div>
+            <h2>Translating Institutional Priorities into Development Outcomes</h2>
+          </div>
+          <div class="narrative-prose">
+            <p>The Directorate of Programmes is the principal structure responsible for coordinating ASTI's development interventions. Under the leadership of the Director of Programmes, it brings together six programme areas that address interconnected dimensions of Africa's development. Each programme is led by a Programme Coordinator, who is responsible for developing implementation plans, coordinating programme teams and delivery partners, managing assigned resources and monitoring progress against agreed objectives.</p>
+            <p>Although each programme has a distinct area of focus, the six programmes are not intended to operate in isolation. Their work is designed to complement one another, allowing ASTI to address development challenges through coordinated interventions that connect people, enterprise, economic opportunity, leadership, partnerships and sustainable progress.</p>
+          </div>
+        </div>
+
+        <div class="programme-essays">
+          <article class="programme-essay" id="narrative-youth-empowerment">
+            <span class="programme-essay-num">01</span>
+            <h3>Youth Empowerment</h3>
+            <p>The Youth Empowerment Programme is concerned with expanding the capacity, opportunities and participation of young Africans in the continent's development. It recognises that Africa's demographic future presents both a significant opportunity and a responsibility to ensure that young people are equipped to participate meaningfully in economic, social and institutional life.</p>
+            <p>Through its activities, the programme seeks to support skills development, employability, mentorship, youth participation and access to opportunities that enable young people to become productive contributors to their communities and economies. Its wider purpose is to move beyond treating young people merely as beneficiaries of development initiatives and to support their emergence as capable participants, innovators and leaders in Africa's transformation.</p>
+          </article>
+
+          <article class="programme-essay" id="narrative-entrepreneurship-innovation">
+            <span class="programme-essay-num">02</span>
+            <h3>Entrepreneurship &amp; Innovation</h3>
+            <p>The Entrepreneurship &amp; Innovation Programme seeks to strengthen the enterprise capacity required for Africa's economic advancement. It focuses on creating an enabling environment in which entrepreneurial ideas can be developed, innovative solutions can be tested and viable enterprises can grow into sustainable contributors to economic activity.</p>
+            <p>The programme supports the development of entrepreneurial knowledge, business capacity, innovation and enterprise opportunities. It recognises the importance of entrepreneurship not only as a pathway to individual economic advancement but also as a driver of productivity, value creation and employment. Through partnerships and practical interventions, the programme aims to connect emerging entrepreneurs and innovators with the knowledge, networks and opportunities required to build sustainable ventures.</p>
+          </article>
+
+          <article class="programme-essay" id="narrative-economic-development">
+            <span class="programme-essay-num">03</span>
+            <h3>Economic Development</h3>
+            <p>The Economic Development Programme addresses the broader conditions required for productive economic growth and improved livelihoods. It seeks to advance initiatives that strengthen economic participation, encourage productive activity and expand opportunities for communities, enterprises and institutions.</p>
+            <p>Its work recognises that sustainable economic progress depends on the relationship between enterprise development, investment, human capacity, infrastructure, innovation and effective institutions. The programme therefore seeks to support development efforts that contribute to stronger local economies, improved productivity and more inclusive economic opportunities.</p>
+          </article>
+
+          <article class="programme-essay" id="narrative-leadership-development">
+            <span class="programme-essay-num">04</span>
+            <h3>Leadership Development</h3>
+            <p>The Leadership Development Programme is established on the understanding that Africa's transformation requires capable, ethical and responsible leadership across its institutions and communities. Development efforts cannot be sustained by resources and policies alone; they also depend on people who possess the competence, integrity and commitment to guide institutions and communities towards meaningful progress.</p>
+            <p>The programme seeks to strengthen leadership capacity through development opportunities, mentorship, learning and institutional engagement. Its focus extends across emerging and established leaders in different sectors, encouraging responsible decision-making, public-minded leadership and the development of individuals capable of contributing to institutional and societal advancement.</p>
+          </article>
+
+          <article class="programme-essay" id="narrative-strategic-partnership">
+            <span class="programme-essay-num">05</span>
+            <h3>Strategic Partnership</h3>
+            <p>The Strategic Partnership Programme provides a structured approach to building the relationships and collaborative arrangements necessary to advance ASTI's mission. It recognises that the scale and complexity of Africa's development challenges require cooperation among institutions, governments, businesses, development organisations, academic institutions, civil society and international partners.</p>
+            <p>The programme seeks to identify and develop partnerships that bring together complementary expertise, resources and capabilities. It supports collaboration around shared development priorities, facilitates institutional engagement and helps create opportunities for coordinated action. Its purpose is not simply to increase the number of ASTI's partnerships, but to build meaningful relationships capable of contributing to practical and sustainable outcomes.</p>
+          </article>
+
+          <article class="programme-essay" id="narrative-sustainable-development">
+            <span class="programme-essay-num">06</span>
+            <h3>Sustainable Development</h3>
+            <p>The Sustainable Development Programme provides a framework for advancing development interventions that produce lasting benefits and contribute to the long-term wellbeing of African communities. It reflects ASTI's commitment to development that is inclusive, economically productive, socially responsible and capable of sustaining progress beyond individual projects or funding cycles.</p>
+            <p>The programme brings together interventions that address enduring development needs and encourage solutions with long-term value. It also provides the principal programme home for ASTI's flagship 100 Million Jobs Mission, recognising that employment creation is a central development ambition that requires coordinated contributions from multiple areas of the institution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NARRATIVE SECTION 7: THE 100 MILLION JOBS MISSION (PROMINENT FLAGSHIP BAND) -->
+    <section class="mission-narrative-band" id="narrative-jobs-mission">
+      <div class="container">
+        <div class="mission-narrative-grid">
+          <div class="mission-narrative-lead">
+            <span class="section-label light-label">Flagship Institutional Mission</span>
+            <h2>The 100 Million Jobs Mission</h2>
+            <p class="mission-narrative-sub">A Flagship Ambition for Africa's Productive Future</p>
+            <div class="mission-home-box">
+              <span class="mission-box-label">Principal Programme Home</span>
+              <strong>Sustainable Development Programme</strong>
+              <span class="mission-box-label mission-box-label-spaced">Cross-Programme Contributors</span>
+              <ul>
+                <li>Youth Empowerment</li>
+                <li>Entrepreneurship &amp; Innovation</li>
+                <li>Economic Development</li>
+                <li>Strategic Partnership</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mission-narrative-prose">
+            <p>The 100 Million Jobs Mission represents one of ASTI's defining institutional ambitions: to contribute to the creation of one hundred million employment opportunities across Africa through coordinated development interventions, enterprise growth, innovation, skills development and strategic collaboration.</p>
+            <p>The mission is founded on the recognition that employment is not simply an economic statistic. Access to productive and dignified work affects household stability, individual opportunity, community development and the capacity of nations to achieve sustained economic progress. For a continent with a large and growing youthful population, expanding employment opportunities is central to building a more prosperous, inclusive and self-reliant future.</p>
+            <p>ASTI approaches this ambition as a cross-cutting institutional mission rather than a standalone programme. The Youth Empowerment Programme contributes by strengthening the skills, capabilities and employability of young people. Entrepreneurship &amp; Innovation contributes through enterprise creation, business development and the expansion of innovative ventures. Economic Development supports the productive economic conditions within which employment opportunities can grow, while Strategic Partnership helps mobilise the institutional relationships, investment and collaboration required to advance the mission.</p>
+            <p>The Sustainable Development Programme provides the principal programme framework under which this ambition is situated, ensuring that employment creation remains connected to broader development outcomes and long-term sustainability.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="org-roles">
+    <!-- NARRATIVE SECTION 8: SHARED CORPORATE AND INSTITUTIONAL SUPPORT FUNCTIONS -->
+    <section class="narrative-section" id="narrative-support">
       <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Roles and responsibilities</div>
-          <h2>Accountability at every level</h2>
+        <div class="narrative-grid">
+          <div class="narrative-heading">
+            <div class="eyebrow">Shared Corporate &amp; Institutional Support Functions</div>
+            <h2>The Systems that Sustain Institutional Delivery</h2>
+          </div>
+          <div class="narrative-prose">
+            <p>The effective operation of ASTI depends on a range of institutional functions that support governance, executive management and programme implementation. These functions provide the administrative, technical and professional systems through which the initiative manages its people, resources, information and organisational responsibilities.</p>
+            <p>Rather than establishing a separate executive directorate for every support function from inception, ASTI adopts a shared-services approach. This allows the institution to maintain a lean management structure while ensuring that essential capabilities are available across its operations. The functions may be organised under the relevant executive directorates and expanded as institutional needs and programme activity increase.</p>
+          </div>
         </div>
 
-        <div class="role-list">
-          <article class="role-item">
-            <h3>Zeenacle Network</h3>
-            <p>Zeenacle Network is the overarching institutional network that provides the founding mandate, values and long-term strategic context for ASTI. It represents the wider ecosystem within which the initiative operates and safeguards alignment between ASTI's mission, the Pan-African development agenda and the 100 million jobs ambition.</p>
+        <div class="support-essays">
+          <article class="support-essay">
+            <h3>Finance and Accounting</h3>
+            <p>Finance and Accounting supports the preparation and management of budgets, financial records, payments, reconciliations and institutional financial reports. It provides the information and controls necessary for responsible resource management and financial accountability.</p>
           </article>
+          <article class="support-essay">
+            <h3>Legal and Compliance</h3>
+            <p>Legal and Compliance supports the institution in meeting its legal, regulatory and governance obligations. Its work includes legal coordination, compliance monitoring, the maintenance of relevant documentation and the identification of matters requiring appropriate professional advice.</p>
+          </article>
+          <article class="support-essay">
+            <h3>Human Resources</h3>
+            <p>Human Resources supports the recruitment, development and administration of ASTI's personnel. It contributes to workforce planning, staff development, performance management and the establishment of appropriate employment and personnel procedures.</p>
+          </article>
+          <article class="support-essay">
+            <h3>Monitoring, Evaluation and Learning</h3>
+            <p>Monitoring, Evaluation and Learning provides the systems through which ASTI assesses the progress, effectiveness and impact of its programmes. It supports the development of indicators, collection and analysis of evidence, preparation of programme reports and the use of lessons learned to improve institutional performance and development outcomes.</p>
+          </article>
+          <article class="support-essay">
+            <h3>Communications and Media</h3>
+            <p>Communications and Media supports the institution's communication activities through content development, publications, media coordination and public information. It works alongside the Communications &amp; Public Engagement Directorate to ensure that ASTI's work is presented accurately and consistently.</p>
+          </article>
+          <article class="support-essay">
+            <h3>Technology and Digital Systems</h3>
+            <p>Technology and Digital Systems supports the digital infrastructure and technology-enabled systems required for institutional administration, communication, information management and programme coordination. Its responsibilities may include the management of digital platforms, website systems, data infrastructure and relevant technical support.</p>
+          </article>
+          <article class="support-essay">
+            <h3>Administration and Logistics</h3>
+            <p>Administration and Logistics provides the operational support required for the day-to-day functioning of the institution. This includes records management, procurement coordination, facilities, logistical arrangements and the administrative processes that enable ASTI's teams to perform their responsibilities effectively.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <article class="role-item">
-            <h3>Governing Board</h3>
-            <p>The Governing Board provides independent oversight, strategic direction and fiduciary accountability. It approves major policies and programmes, ensures ethical and transparent decision-making, monitors organisational performance and protects the initiative's purpose and reputation.</p>
-          </article>
-
-          <article class="role-item">
-            <h3>President</h3>
-            <p>The President is the chief executive leader of ASTI and is responsible for translating board-approved strategy into action. The role directs organisational operations, represents the initiative to institutions and stakeholders, coordinates programme leadership and ensures that resources, partnerships and performance reporting support measurable impact.</p>
-          </article>
-
-          <article class="role-item role-item-coordinators">
-            <h3>Programme Coordinators</h3>
-            <p>Each Programme Coordinator is responsible for the planning, implementation and delivery of a specific ASTI programme area under the President's direction. Coordinators prepare annual plans and budgets, manage programme teams and delivery partners, track outputs and outcomes, ensure responsible use of resources and submit verified performance reports. They provide direct execution capacity while maintaining alignment with the shared Pan-African mission.</p>
-            <div class="coordinator-roles">
-              <article><h4>Youth Empowerment</h4><p>Coordinates skills, employability, mentorship and pathways that enable young people to participate in education, work and enterprise.</p></article>
-              <article><h4>Entrepreneurship &amp; Innovation</h4><p>Leads support for founders, startups and innovative solutions through incubation, capability development and market access.</p></article>
-              <article><h4>Economic Development</h4><p>Coordinates local industry, enterprise growth, investment and productive economic opportunities across Nigerian and African communities.</p></article>
-              <article><h4>Leadership Development</h4><p>Oversees leadership learning, ethical development, mentorship and institutional capacity-building for current and emerging leaders.</p></article>
-              <article><h4>Strategic Partnership</h4><p>Manages the development of credible institutional relationships and ensures collaboration agreements deliver defined public value.</p></article>
-              <article><h4>Job Creation</h4><p>Leads the 100 million jobs mission, coordinating skills, employers, enterprise, investment and verified employment outcomes beginning in Nigeria.</p></article>
-            </div>
-          </article>
+    <!-- NARRATIVE SECTION 9: INSTITUTIONAL ACCOUNTABILITY AND WORKING RELATIONSHIPS -->
+    <section class="narrative-section narrative-band-light" id="narrative-accountability">
+      <div class="container narrative-grid">
+        <div class="narrative-heading">
+          <div class="eyebrow">Institutional Accountability &amp; Working Relationships</div>
+          <h2>A Coordinated Structure with Clear Lines of Responsibility</h2>
+        </div>
+        <div class="narrative-prose">
+          <p>ASTI's organisational framework is designed to ensure that authority, responsibility and accountability are clearly understood across the institution. The Governing Board provides institutional oversight and holds the executive leadership accountable for the direction and performance of the initiative. The President is responsible for executive administration and leads the team charged with implementing approved institutional priorities.</p>
+          <p>The Director of Programmes coordinates the six programme areas and ensures that their activities contribute to ASTI's wider development objectives. Programme Coordinators are responsible for the planning and implementation of their respective programmes, including coordination with delivery partners, management of assigned resources and reporting on results. The other executive directorates provide the financial, operational, strategic and communications capacity required to support this work.</p>
+          <p>The shared corporate functions operate across the institution, ensuring that programme teams and executive leadership have access to the administrative and professional support necessary for effective delivery. This arrangement encourages cooperation across directorates while maintaining clear responsibility for decisions and performance.</p>
+          <p>The framework is intended to support institutional discipline without creating unnecessary administrative layers. As ASTI expands its programmes, geographic reach and partnerships, its internal teams and supporting functions may be strengthened in response to demonstrated operational requirements. Any such development should preserve the principles of clear accountability, responsible governance and effective coordination on which the institution's structure is based.</p>
         </div>
       </div>
     </section>
   </main>
+
   <footer>
     <div class="container">
       <div class="footer-grid">

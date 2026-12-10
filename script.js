@@ -210,3 +210,24 @@ async function hydratePublishedNews() {
 
 hydrateVerifiedImpact();
 hydratePublishedNews();
+
+const orgExpandAll = document.getElementById("orgExpandAll");
+const orgCollapseAll = document.getElementById("orgCollapseAll");
+if (orgExpandAll && orgCollapseAll) {
+  const detailsList = Array.from(
+    document.querySelectorAll("#organogram-diagram details.org-details"),
+  );
+  orgExpandAll.addEventListener("click", () => {
+    detailsList.forEach((el) => {
+      el.open = true;
+    });
+    orgExpandAll.setAttribute("aria-pressed", "true");
+  });
+  orgCollapseAll.addEventListener("click", () => {
+    detailsList.forEach((el) => {
+      el.open = false;
+    });
+    orgExpandAll.setAttribute("aria-pressed", "false");
+  });
+}
+
