@@ -49,7 +49,7 @@ export function buildInternalNotificationEmail(type, submission) {
     : fieldRow("Enquiry Type / Subject", d.subject) +
       fieldRow("Programme", d.programme_code || "General");
 
-  const body = `<p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#17263e;">Thank you for your submission. We have received your message and will get back to you.</p><p style="margin:0;font-size:13px;line-height:1.65;color:#718096;">We appreciate your interest in the African Socio-Economic Transformative Initiative.</p>`;
+  const body = `<div style="margin:0 0 24px;padding:18px 20px;background:#f4f6f9;border-left:4px solid #102b55;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fieldRow("Received", d.createdAt || submission.createdAt)}${fieldRow("Name", d.name)}${fieldRow("Organisation", d.organisation)}${fieldRow("Email", d.email)}${fieldRow("Country", d.country)}${extra}</table></div><div style="font-size:10px;letter-spacing:1.6px;font-weight:700;color:#102b55;margin-bottom:8px;">MESSAGE</div><div style="padding:18px 20px;background:#ffffff;border:1px solid #e4e9f0;font-size:15px;line-height:1.7;color:#17263e;">${escapeHtml(d.message).replaceAll("\n", "<br>")}</div>`;
 
   return {
     subject: `ASTI — ${title} from ${d.organisation || d.name}`,
