@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Partner with ASTI through government, institutional, university, private sector and development cooperation partnerships.">
+  <title>Our Partnerships | ASTI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="partnerships">
+  <div class="topline"><div class="container"><span>AN INDEPENDENT PAN-AFRICAN DEVELOPMENT INITIATIVE</span><span>Transforming Lives. Building Africa.</span></div></div>
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand"><img class="brand-logo" src="/assets/asti-logo.png" alt="ASTI"></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Primary navigation">
+        <a href="/" data-page="home">Home</a>
+        <a href="/about/" data-page="about">About Us</a>
+        <a href="/work/" data-page="work">Organogram</a>
+        <a href="/programmes/" data-page="programmes">Programmes</a>
+        <a href="/impact/" data-page="impact">Our Impact</a>
+        <a href="/partnerships/" data-page="partnerships" class="active">Partnerships</a>
+        <a href="/news/" data-page="news">News &amp; Insights</a>
+        <a href="/contact/" data-page="contact" class="nav-cta">Contact ASTI</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-hero">
+      <div class="container">
+        <div class="eyebrow" style="color:#ffadb2">Strategic partnerships</div>
+        <h1>Progress built together</h1>
+        <p>ASTI welcomes carefully defined partnerships that strengthen programme delivery, expand opportunity and produce measurable public value.</p>
+      </div>
+    </div>
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Collaboration models</div>
+          <h2>Working across institutions and sectors</h2>
+          <p class="lead">Partnerships should be aligned with a clear development need, agreed roles and transparent arrangements.</p>
+        </div>
+        <div class="impact-columns">
+          <article><h3>Government</h3><p>Policy alignment, programme delivery, state-level assessments and public-sector institutional strengthening.</p></article>
+          <article><h3>Universities &amp; research</h3><p>Applied research, youth engagement, policy dialogue, evidence generation and technical learning.</p></article>
+          <article><h3>Private sector</h3><p>Enterprise mentorship, market access, innovation support, investment mobilisation and apprenticeship pathways.</p></article>
+          <article><h3>Development organisations</h3><p>Technical cooperation, programme financing, cross-border learning and professional programme delivery.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="partnership-enquiry">
+      <div class="container">
+        <div class="form-wrap">
+          <div class="section-head">
+            <div class="eyebrow">Partnership enquiry</div>
+            <h2>Discuss a potential collaboration</h2>
+            <p class="lead">Submit your organisation's details and collaboration interests below, or use the <a href="/contact/">general contact form</a> for other enquiries.</p>
+          </div>
+          <form id="partnershipForm" data-api="/api/partnership-enquiries">
+            <div class="form-grid">
+              <div class="field">
+                <label for="partner-name">Full name *</label>
+                <input id="partner-name" name="name" type="text" autocomplete="name" required placeholder="Your full name">
+              </div>
+              <div class="field">
+                <label for="partner-email">Email address *</label>
+                <input id="partner-email" name="email" type="email" autocomplete="email" required placeholder="you@organisation.org">
+              </div>
+              <div class="field">
+                <label for="partner-organisation">Organisation *</label>
+                <input id="partner-organisation" name="organisation" type="text" autocomplete="organization" required placeholder="Organisation or institution">
+              </div>
+              <div class="field">
+                <label for="partner-category">Institutional category *</label>
+                <select id="partner-category" name="institutional_category" required>
+                  <option value="">Select category</option>
+                  <option value="Government">Government</option>
+                  <option value="Universities &amp; Research">Universities &amp; Research</option>
+                  <option value="Private Sector">Private Sector</option>
+                  <option value="Development Organisations">Development Organisations</option>
+                  <option value="Community Organisation">Community Organisation</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="partner-programme">Programme of interest</label>
+                <select id="partner-programme" name="programme_code">
+                  <option value="">All programmes / Institution-wide</option>
+                  <option value="YEP">YEP — Youth Empowerment Programme</option>
+                  <option value="EIP">EIP — Entrepreneurship &amp; Innovation Programme</option>
+                  <option value="EDP">EDP — Economic Development Programme</option>
+                  <option value="LDP">LDP — Leadership Development Programme</option>
+                  <option value="SPP">SPP — Strategic Partnership Programme</option>
+                  <option value="SDP">SDP — Sustainable Development Programme (100 Million Jobs Mission)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="partner-country">Country</label>
+                <input id="partner-country" name="country" type="text" autocomplete="country-name" placeholder="Country (optional)">
+              </div>
+              <div class="field full">
+                <label>Collaboration interests</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Programme Delivery">Programme Delivery</label>
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Policy Alignment">Policy Alignment</label>
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Research & Evidence">Research &amp; Evidence</label>
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Skills & Placements">Skills &amp; Placements</label>
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Enterprise & Markets">Enterprise &amp; Markets</label>
+                  <label class="checkbox-item"><input type="checkbox" name="collaboration_interests" value="Programme Financing">Programme Financing</label>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="partner-message">Collaboration proposal or message *</label>
+                <textarea id="partner-message" name="message" required placeholder="Outline your institutional interest, proposed roles and programme focus..."></textarea>
+              </div>
+            </div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
+            <button class="btn btn-primary" type="submit">Submit partnership enquiry →</button>
+            <p class="notice">Prospective collaborations undergo formal assessment before any institutional partnership is announced.</p>
+            <div class="status" id="partnershipStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="brand-logo footer-logo" src="/assets/asti-logo.png" alt="ASTI">
+          <p>Transforming lives and building Africa through opportunity and sustainable progress.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/about/">About ASTI</a></li>
+            <li><a href="/work/">Organogram</a></li>
+            <li><a href="/programmes/">Programmes</a></li>
+            <li><a href="/impact/">Our Impact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="/partnerships/">Partnerships</a></li>
+            <li><a href="/news/">News &amp; Insights</a></li>
+            <li><a href="/contact/">Contact ASTI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our commitment</h4>
+          <ul>
+            <li>Integrity</li>
+            <li>Inclusiveness</li>
+            <li>Accountability</li>
+            <li>Sustainability</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> ASTI. All rights reserved.</span>
+        <span>Transforming Lives. Building Africa.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js"></script>
+</body>
+</html>
+

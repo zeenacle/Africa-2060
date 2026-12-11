@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dotenvPath = path.join(ROOT, ".env");
 if (process.env.NODE_ENV !== "test" && fs.existsSync(dotenvPath)) {
-    try {
-      process.loadEnvFile(dotenvPath);
-    } catch {
-      // ignore
-    }
+  try {
+    process.loadEnvFile(dotenvPath);
+  } catch {
+    // ignore
+  }
   try {
     const raw = fs.readFileSync(dotenvPath, "utf8");
     for (const line of raw.split(/\r?\n/)) {
@@ -27,7 +27,9 @@ if (process.env.NODE_ENV !== "test" && fs.existsSync(dotenvPath)) {
       }
       if (process.env[key] === undefined) process.env[key] = val;
     }
-  } catch {}
+  } catch {
+    // ignore
+  }
 }
 
 const bool = (value, fallback = false) =>
@@ -62,14 +64,16 @@ export function loadConfig(env = process.env) {
         "SUPABASE_SERVICE_ROLE_KEY is required when STORAGE_MODE=supabase.",
       );
   }
+  const internalEmail =
+    env.ASTI_INTERNAL_EMAIL || env.AFRICA2060_INTERNAL_EMAIL || "";
   const requireEmail = bool(env.REQUIRE_EMAIL, false);
   if (
     requireEmail &&
     !isVercelPreview &&
-    (!env.RESEND_API_KEY || !env.RESEND_FROM || !env.AFRICA2060_INTERNAL_EMAIL)
+    (!env.RESEND_API_KEY || !env.RESEND_FROM || !internalEmail)
   ) {
     throw new Error(
-      "Email is required but RESEND_API_KEY, RESEND_FROM and AFRICA2060_INTERNAL_EMAIL are not fully configured.",
+      "Email is required but RESEND_API_KEY, RESEND_FROM and ASTI_INTERNAL_EMAIL (or AFRICA2060_INTERNAL_EMAIL) are not fully configured.",
     );
   }
   const adminToken = env.ADMIN_API_TOKEN || "";
@@ -93,10 +97,10 @@ export function loadConfig(env = process.env) {
         .map((v) => v.trim())
         .filter(Boolean),
     ),
-    internalEmail: env.AFRICA2060_INTERNAL_EMAIL || "",
+    internalEmail,
     resendApiKey: env.RESEND_API_KEY || "",
     resendFrom: env.RESEND_FROM || "",
-    requireEmail: bool(env.REQUIRE_EMAIL, false),
+    requireEmail,
     adminToken,
     maxBody: int(env.MAX_BODY_BYTES, 32768, 1024, 1048576),
     rateWindowMs: int(env.RATE_WINDOW_MS, 60000, 1000, 3600000),
@@ -104,6 +108,26 @@ export function loadConfig(env = process.env) {
     storageMode,
     supabaseUrl: env.SUPABASE_URL || "",
     supabaseServiceKey: env.SUPABASE_SERVICE_ROLE_KEY || "",
+    tables: {
+      enquiries: env.SUPABASE_ENQUIRIES_TABLE || "institutional_enquiries",
+      emailDeliveries: env.SUPABASE_EMAIL_TABLE || "email_deliveries",
+      auditEvents: env.SUPABASE_AUDIT_TABLE || "audit_events",
+      institutionProfile: "institution_profile",
+      governanceBodies: "governance_bodies",
+      leadership: "institutional_leadership",
+      programmes: "programmes",
+      institutionalMissions: "institutional_missions",
+      programmeActivities: "programme_activities",
+      programmeBeneficiaries: "programme_beneficiaries",
+      programmeReports: "programme_reports",
+      partners: "partner_organisations",
+      partnershipRelationships: "partnership_relationships",
+      impactIndicators: "impact_indicators",
+      impactReports: "impact_reports",
+      newsUpdates: "news_updates",
+      adminUsers: "admin_users",
+      adminAuditLogs: "admin_audit_logs",
+    },
     enquiriesTable: env.SUPABASE_ENQUIRIES_TABLE || "institutional_enquiries",
     emailTable: env.SUPABASE_EMAIL_TABLE || "email_deliveries",
     auditTable: env.SUPABASE_AUDIT_TABLE || "audit_events",

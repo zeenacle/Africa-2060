@@ -1,7 +1,7 @@
 {
-  "name": "africa2060-website",
+  "name": "asti-institutional-web",
   "private": true,
-  "version": "1.8.0",
+  "version": "2.0.0",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -10,10 +10,11 @@
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
     "test": "node --test test-backend.mjs",
-    "check": "node --check server.mjs && node --check backend/config.mjs && node --check backend/logger.mjs && node --check backend/repository.mjs",
+    "check": "node --check server.mjs && node --check backend/api.mjs && node --check backend/auth.mjs && node --check backend/config.mjs && node --check backend/email.mjs && node --check backend/logger.mjs && node --check backend/repository.mjs && node --check backend/validation.mjs && node --check backend/domain/asti-defaults.mjs && node --check script.js",
     "retention:dry-run": "node scripts/retention.mjs --dry-run",
     "retention:apply": "node scripts/retention.mjs --apply",
     "contract:check": "node scripts/validate-contract.mjs",
+    "verify:frontend": "node scripts/verify-frontend.mjs",
     "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
