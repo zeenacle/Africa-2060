@@ -12,8 +12,9 @@ For a fresh project, apply migrations in filename order:
 4. `supabase/migrations/004_contract_hardening.sql`
 5. `supabase/migrations/005_asti_institutional_architecture.sql`
 6. `supabase/migrations/006_restrict_rls_auto_enable.sql`
+7. `supabase/migrations/007_correct_asti_full_name.sql`
 
-Migration `004` is idempotent so it can safely run where the contract constraints already exist. Migration `005` adds ASTI's institutional architecture and seed data without replacing enquiry, email-delivery, or audit records. Migration `006` removes direct API-role execution from the RLS auto-enable SECURITY DEFINER helper while leaving its database event trigger enabled.
+Migration `004` is idempotent so it can safely run where the contract constraints already exist. Migration `005` adds ASTI's institutional architecture and seed data without replacing enquiry, email-delivery, or audit records. Migration `006` removes direct API-role execution from the RLS auto-enable SECURITY DEFINER helper while leaving its database event trigger enabled. Migration `007` corrects the institution profile's official full name to **African Socio-Economic Transformative Initiative**; migration `005` remains unchanged as historical migration content.
 
 If rollback of migration `005` is ever required, see `supabase/rollbacks/005_asti_institutional_architecture_rollback.sql`. Do not run that rollback as part of routine deployment.
 
