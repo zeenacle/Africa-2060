@@ -61,10 +61,6 @@ function makeIdempotencyKey() {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function escapeText(value) {
-  return String(value ?? "");
-}
-
 function setupInstitutionalForm(form) {
   const endpoint = form.dataset.api;
   if (!endpoint) return;
@@ -116,10 +112,7 @@ function setupInstitutionalForm(form) {
       }
 
       if (statusEl) {
-        const ref = result.submissionId
-          ? ` Reference: ${escapeText(result.submissionId)}.`
-          : "";
-        statusEl.textContent = `${result.message || "Your enquiry has been received."}${ref}`;
+        statusEl.textContent = "Thank you for your submission. We will get back to you.";
         statusEl.classList.remove("error");
         statusEl.classList.add("show");
       }
