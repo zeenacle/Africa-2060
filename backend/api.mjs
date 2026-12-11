@@ -308,7 +308,6 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
         {
           message:
             "Thank you for your submission. We have received your message and will follow up as soon as possible.",
-          submissionId: submission.id,
         },
         id,
       );
@@ -320,7 +319,6 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
       {
         ok: true,
         message: "Thank you for your submission. We will get back to you.",
-        submissionId: submission.id,
       },
       id,
     );
