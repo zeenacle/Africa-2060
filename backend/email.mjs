@@ -42,30 +42,24 @@ export function buildInternalNotificationEmail(type, submission) {
   const extra = isPartnership
     ? fieldRow("Institutional Category", d.institutional_category || d.partner_type) +
       fieldRow("Programme", d.programme_code || "Institution-wide") +
-      fieldRow(
-        "Collaboration Interests",
-        (d.collaboration_interests || d.contribution || []).join(", "),
-      )
+      fieldRow("Collaboration Interests", (d.collaboration_interests || d.contribution || []).join(", "))
     : fieldRow("Enquiry Type / Subject", d.subject) +
       fieldRow("Programme", d.programme_code || "General");
 
-  const body = `<div style="margin:0 0 24px;padding:18px 20px;background:#f4f6f9;border-left:4px solid #102b55;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fieldRow("Received", d.createdAt || submission.createdAt)}${fieldRow("Name", d.name)}${fieldRow("Organisation", d.organisation)}${fieldRow("Email", d.email)}${fieldRow("Country", d.country)}${extra}</table></div><div style="font-size:10px;letter-spacing:1.6px;font-weight:700;color:#102b55;margin-bottom:8px;">MESSAGE</div><div style="padding:18px 20px;background:#ffffff;border:1px solid #e4e9f0;font-size:15px;line-height:1.7;color:#17263e;">${escapeHtml(d.message).replaceAll("\n", "<br>")}</div>`;
+  const details = `<div style="margin:0 0 24px;padding:18px 20px;background:#f4f6f9;border-left:4px solid #102b55;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fieldRow("Received", submission.createdAt)}${fieldRow("Name", d.name)}${fieldRow("Organisation", d.organisation)}${fieldRow("Email", d.email)}${fieldRow("Country", d.country)}${extra}</table></div><div style="font-size:10px;letter-spacing:1.6px;font-weight:700;color:#102b55;margin-bottom:8px;">MESSAGE</div><div style="padding:18px 20px;background:#ffffff;border:1px solid #e4e9f0;font-size:15px;line-height:1.7;color:#17263e;">${escapeHtml(d.message).replaceAll("\n", "<br>")}</div>`;
 
   return {
-    subject: `ASTI — ${title} from ${d.organisation || d.name}`,
+    subject: `ASTI — ${title} from ${d.organisation || d.name}` ,
     html: emailShell({
       preheader: `${title} received through the ASTI website.`,
       eyebrow,
       title,
-      intro:
-        "A new enquiry has been submitted through the ASTI website for review.",
-      body,
-      footerNote:
-        "You can reply directly to this email to continue the conversation with the enquirer.",
+      intro: "A new enquiry has been submitted through the ASTI website for review.",
+      body: details,
+      footerNote: "You can reply directly to this email to continue the conversation with the enquirer.",
     }),
   };
 }
-
 export function createEmailService(config, repository, metrics) {
   async function sendEmail(to, subject, html, replyTo) {
     if (!config.resendApiKey || !config.resendFrom)
