@@ -1,6 +1,6 @@
 # ASTI | Transforming Lives. Building Africa.
 
-Official web application and institutional backend for **ASTI (African STI Transformation Initiative)** under the **Zeenacle Network**.
+Official web application and institutional backend for **ASTI (African Socio-Economic Transformative Initiative)** under the **Zeenacle Network**.
 
 ## Institutional Structure
 
