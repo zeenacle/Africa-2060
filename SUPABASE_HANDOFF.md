@@ -13,14 +13,15 @@ For a fresh project, apply migrations in filename order:
 5. `supabase/migrations/005_asti_institutional_architecture.sql`
 6. `supabase/migrations/006_restrict_rls_auto_enable.sql`
 7. `supabase/migrations/007_correct_asti_full_name.sql`
+7. `supabase/migrations/007_correct_asti_full_name.sql`
 
-Migration `004` is idempotent so it can safely run where the contract constraints already exist. Migration `005` adds ASTI's institutional architecture and seed data without replacing enquiry, email-delivery, or audit records. Migration `006` removes direct API-role execution from the RLS auto-enable SECURITY DEFINER helper while leaving its database event trigger enabled. Migration `007` corrects the institution profile's official full name to **African Socio-Economic Transformative Initiative**; migration `005` remains unchanged as historical migration content.
+Migration `004` is idempotent so it can safely run where the contract constraints already exist. Migration `005` adds ASTI's institutional architecture and seed data without replacing enquiry, email-delivery, or audit records. Migration `006` removes direct API-role execution from the RLS auto-enable SECURITY DEFINER helper while leaving its database event trigger enabled. Migration `007` corrects the institution profile's official full name to **African Socio-Economic Transformative Initiative**; migration `005` remains unchanged as historical migration content. Migration `007` corrects the institution profile's official full name to **African Socio-Economic Transformative Initiative**; migration `005` remains unchanged as historical migration content.
 
 If rollback of migration `005` is ever required, see `supabase/rollbacks/005_asti_institutional_architecture_rollback.sql`. Do not run that rollback as part of routine deployment.
 
 ## 2. Existing ASTI project state (2026-12-11)
 
-The existing Supabase project is `advrnpkjbjjokvsejrpy`. Migrations `004`, `005`, and `006` were applied to this live project through the Supabase migration tool. The live migration history records those three applied versions. The earlier `001`–`003` schema objects were already present in the database, but were not represented in its migration ledger at the time of inspection; reconcile that history deliberately before adopting automated migration deployment. Do not blindly replay or fabricate migration-ledger entries.
+The existing Supabase project is `advrnpkjbjjokvsejrpy`. Migrations `004`, `005`, `006`, and `007` were applied to this live project through the Supabase migration tool. The full-name correction in migration `007` was applied twice; both executions are idempotent and leave the same approved value. The live migration ledger therefore contains two timestamped entries with the name `007_correct_asti_full_name`; do not treat this as two different schema changes. The earlier `001`–`003` schema objects were already present in the database, but were not represented in its migration ledger at the time of inspection; reconcile that history deliberately before adopting automated migration deployment. Do not blindly replay or fabricate migration-ledger entries.
 
 ## 3. Environment configuration
 
