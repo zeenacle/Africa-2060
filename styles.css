@@ -3755,3 +3755,25 @@ a, button, .org-card, .programme, .programme-card, .focus-card {
     gap: 10px 16px;
   }
 }
+
+
+/* Final interaction safeguards */
+.nav-wrap,
+.site-header .nav-inner {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
