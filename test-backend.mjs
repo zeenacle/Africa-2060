@@ -302,7 +302,8 @@ test("public partnership & contact enquiries with idempotency, validation, and h
   });
   assert.equal(res.status, 201);
   const firstPartner = await res.json();
-  assert.ok(firstPartner.submissionId);
+  assert.equal(firstPartner.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(firstPartner, "submissionId"), false);
 
   // Idempotent retry
   res = await fetch(`${BASE}/api/partnership-enquiries`, {
@@ -320,7 +321,9 @@ test("public partnership & contact enquiries with idempotency, validation, and h
     }),
   });
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).submissionId, firstPartner.submissionId);
+  const repeatedPartner = await res.json();
+  assert.equal(repeatedPartner.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(repeatedPartner, "submissionId"), false);
 
   // Honeypot rejection
   res = await fetch(`${BASE}/api/contact`, {
@@ -352,7 +355,8 @@ test("public partnership & contact enquiries with idempotency, validation, and h
   });
   assert.equal(res.status, 201);
   const contact = await res.json();
-  assert.ok(contact.submissionId);
+  assert.equal(contact.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(contact, "submissionId"), false);
 });
 
 test("RBAC, programme scoping, impact verification workflow, partners, news, audit logs, and oversight", async () => {
