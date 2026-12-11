@@ -70,7 +70,7 @@ export const PARTNERSHIP_MODELS = [
 export const DEFAULT_INSTITUTION_PROFILE = {
   id: "asti",
   short_name: "ASTI",
-  full_name: "African STI Transformation Initiative",
+  full_name: "African Socio-Economic Transformative Initiative",
   tagline: "Transforming Lives. Building Africa.",
   umbrella_network: "Zeenacle Network",
   governing_board_total_seats: 22,
