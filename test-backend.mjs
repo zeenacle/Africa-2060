@@ -169,10 +169,10 @@ test("frontend routes, assets, redirects, security boundaries, and zero Reciproc
     "/script.js",
     "/favicon.svg",
     "/assets/asti-logo.png",
-    "/assets/founder-agada-edward.svg",
-    "/assets/founder-zinkur-dashe.svg",
-    "/assets/founder-jude-jacob.svg",
-    "/assets/founder-david-yakubu.svg",
+    "/assets/founder-agada-edward.jpg",
+    "/assets/founder-zinkur-dashe.jpg",
+    "/assets/founder-jude-jacob.jpg",
+    "/assets/founder-david-yakubu.jpg",
   ]) {
     const res = await fetch(`${BASE}${asset}`);
     assert.equal(res.status, 200, `Expected 200 for asset ${asset}`);
