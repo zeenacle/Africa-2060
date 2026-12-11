@@ -21,10 +21,7 @@ function fieldRow(label, value) {
 export function buildAcknowledgementEmail(type, submission) {
   const isPartnership = type === "partnership" || type === "partner";
   const label = isPartnership ? "Partnership enquiry" : "General enquiry";
-  const action = isPartnership
-    ? "Our Strategic Partnership team will review your organisation, institutional category and proposed collaboration and determine the appropriate next step."
-    : "Our team will review your message and respond as appropriate.";
-  const body = `<p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#17263e;">Thank you for contacting ASTI. We have received your message and appreciate your interest in advancing Africa's development.</p><p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#17263e;">${escapeHtml(action)}</p><div style="margin:24px 0;padding:18px 20px;background:#f4f6f9;border-left:4px solid #d52b3b;"><div style="font-size:10px;letter-spacing:1.6px;font-weight:700;color:#102b55;">REFERENCE NUMBER</div><div style="margin-top:7px;font-family:monospace;font-size:13px;color:#17263e;">${escapeHtml(submission.id)}</div></div><p style="margin:0;font-size:13px;line-height:1.65;color:#718096;">Please keep this reference number for your records. This email confirms receipt of your enquiry and does not represent a formal partnership agreement or institutional commitment.</p>`;
+  const body = `<p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#17263e;">Thank you for your submission. We have received your message and will get back to you.</p><p style="margin:0;font-size:13px;line-height:1.65;color:#718096;">We appreciate your interest in the African Socio-Economic Transformative Initiative.</p>`;
   return {
     subject: `ASTI — ${label} received`,
     html: emailShell({
@@ -52,12 +49,12 @@ export function buildInternalNotificationEmail(type, submission) {
     : fieldRow("Enquiry Type / Subject", d.subject) +
       fieldRow("Programme", d.programme_code || "General");
 
-  const body = `<div style="margin:0 0 24px;padding:18px 20px;background:#f4f6f9;border-left:4px solid #102b55;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fieldRow("Submission ID", submission.id)}${fieldRow("Received", submission.createdAt)}${fieldRow("Name", d.name)}${fieldRow("Organisation", d.organisation)}${fieldRow("Email", d.email)}${fieldRow("Country", d.country)}${extra}</table></div><div style="font-size:10px;letter-spacing:1.6px;font-weight:700;color:#102b55;margin-bottom:8px;">MESSAGE</div><div style="padding:18px 20px;background:#ffffff;border:1px solid #e4e9f0;font-size:15px;line-height:1.7;color:#17263e;">${escapeHtml(d.message).replaceAll("\n", "<br>")}</div>`;
+  const body = `<p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#17263e;">Thank you for your submission. We have received your message and will get back to you.</p><p style="margin:0;font-size:13px;line-height:1.65;color:#718096;">We appreciate your interest in the African Socio-Economic Transformative Initiative.</p>`;
 
   return {
     subject: `ASTI — ${title} from ${d.organisation || d.name}`,
     html: emailShell({
-      preheader: `${title} — reference ${submission.id}`,
+      preheader: `${title} received through the ASTI website.`,
       eyebrow,
       title,
       intro:
