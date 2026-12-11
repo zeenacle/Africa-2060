@@ -256,7 +256,6 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
           {
             ok: true,
             message: "Thank you for your submission. We will get back to you.",
-            
           },
           id,
         );
@@ -291,7 +290,7 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
       );
     } catch (err) {
       logger.error("email_processing_failure", {
-        
+        submissionId: submission.id,
         type,
         error: err.message,
       });
