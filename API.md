@@ -4,9 +4,9 @@
 
 ### Read-only institutional APIs
 - `GET /api/health` — Storage and email readiness (`503` if a required production dependency is unavailable).
-- `GET /api/institution` — Institutional identity, organogram hierarchy (Zeenacle Network → Governing Board → President → Six Programme Coordinators), and founders.
-- `GET /api/programmes` — Lists all six official ASTI programmes (`YEP`, `EIP`, `EDP`, `LDP`, `SPP`, `JCP`).
-- `GET /api/programmes/:identifier` — Programme detail by canonical code (`YEP`..`JCP`) or slug (`youth-empowerment`..`job-creation`), including active public activities, active indicators, and verified published impact reports.
+- `GET /api/institution` — Institutional identity, governance bodies, and the public organogram hierarchy (Zeenacle Network → Governing Board → President → Executive Directorates → Six Programme Coordinators). Founders are not included in the organogram.
+- `GET /api/programmes` — Lists all six official ASTI programmes (`YEP`, `EIP`, `EDP`, `LDP`, `SPP`, `SDP`).
+- `GET /api/programmes/:identifier` — Programme detail by canonical code (`YEP`, `EIP`, `EDP`, `LDP`, `SPP`, `SDP`) or the corresponding programme slug (`youth-empowerment`, `entrepreneurship-innovation`, `economic-development`, `leadership-development`, `strategic-partnership`, `sustainable-development`), including active public activities, active indicators, and verified published impact reports.
 - `GET /api/impact` — ASTI's four-pillar measurement framework (`Reach`, `Capability`, `Opportunity`, `Outcome`) and strictly verified/published impact reports (`?programme=&period=`).
 - `GET /api/partnerships` — Collaboration models and formally active, public-approved partners only.
 - `GET /api/news` — Published institutional news and updates (`?category=&programme=&limit=`).
