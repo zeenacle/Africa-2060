@@ -1,5 +1,7 @@
 # ASTI Institutional API Contract
 
+Official full name: **African Socio-Economic Transformative Initiative**. Short name: **ASTI**.
+
 ## Public endpoints
 
 ### Read-only institutional APIs
