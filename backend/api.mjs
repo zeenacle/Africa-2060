@@ -255,8 +255,7 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
           200,
           {
             ok: true,
-            message: "This enquiry was already received.",
-            submissionId: existing.id,
+            message: "Thank you for your submission. We will get back to you.",
           },
           id,
         );
@@ -307,8 +306,7 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
         503,
         {
           message:
-            "The enquiry was stored, but notification email is temporarily unavailable.",
-          submissionId: submission.id,
+            "Thank you for your submission. We have received your message and will follow up as soon as possible.",
         },
         id,
       );
@@ -319,8 +317,7 @@ export function createApiHandler({ config, repository, metrics, startedAt }) {
       201,
       {
         ok: true,
-        message: "Your enquiry has been received by ASTI.",
-        submissionId: submission.id,
+        message: "Thank you for your submission. We will get back to you.",
       },
       id,
     );

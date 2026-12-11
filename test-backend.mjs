@@ -4,6 +4,38 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { buildAcknowledgementEmail, buildInternalNotificationEmail } from "./backend/email.mjs";
+
+
+test("ASTI enquiry emails contain no public submission reference", () => {
+  const submission = {
+    id: "private-internal-id-123",
+    createdAt: "2026-12-11T10:00:00.000Z",
+    data: {
+      name: "Amina Bello",
+      organisation: "Example Institution",
+      email: "amina@example.org",
+      country: "Nigeria",
+      institutional_category: "Universities & Research",
+      programme_code: "YEP",
+      collaboration_interests: ["Research & Evidence"],
+      subject: "Youth participation",
+      message: "Please contact our institution about collaboration.",
+    },
+  };
+
+  const acknowledgement = buildAcknowledgementEmail("partnership", submission);
+  const internal = buildInternalNotificationEmail("partnership", submission);
+
+  for (const email of [acknowledgement, internal]) {
+    assert.equal(email.html.includes(submission.id), false);
+    assert.doesNotMatch(email.html, /reference number|submission reference|keep this reference/i);
+  }
+  assert.match(acknowledgement.html, /Thank you for your submission/);
+  assert.match(internal.html, /Example Institution/);
+  assert.match(internal.html, /amina@example\.org/);
+  assert.match(internal.html, /Please contact our institution about collaboration/);
+});
 
 const PORT = "4199";
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -302,7 +334,8 @@ test("public partnership & contact enquiries with idempotency, validation, and h
   });
   assert.equal(res.status, 201);
   const firstPartner = await res.json();
-  assert.ok(firstPartner.submissionId);
+  assert.equal(firstPartner.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(firstPartner, "submissionId"), false);
 
   // Idempotent retry
   res = await fetch(`${BASE}/api/partnership-enquiries`, {
@@ -320,7 +353,9 @@ test("public partnership & contact enquiries with idempotency, validation, and h
     }),
   });
   assert.equal(res.status, 200);
-  assert.equal((await res.json()).submissionId, firstPartner.submissionId);
+  const repeatedPartner = await res.json();
+  assert.equal(repeatedPartner.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(repeatedPartner, "submissionId"), false);
 
   // Honeypot rejection
   res = await fetch(`${BASE}/api/contact`, {
@@ -352,7 +387,8 @@ test("public partnership & contact enquiries with idempotency, validation, and h
   });
   assert.equal(res.status, 201);
   const contact = await res.json();
-  assert.ok(contact.submissionId);
+  assert.equal(contact.message, "Thank you for your submission. We will get back to you.");
+  assert.equal(Object.hasOwn(contact, "submissionId"), false);
 });
 
 test("RBAC, programme scoping, impact verification workflow, partners, news, audit logs, and oversight", async () => {

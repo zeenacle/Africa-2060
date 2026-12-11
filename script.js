@@ -61,10 +61,6 @@ function makeIdempotencyKey() {
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
-function escapeText(value) {
-  return String(value ?? "");
-}
-
 function setupInstitutionalForm(form) {
   const endpoint = form.dataset.api;
   if (!endpoint) return;
@@ -116,10 +112,7 @@ function setupInstitutionalForm(form) {
       }
 
       if (statusEl) {
-        const ref = result.submissionId
-          ? ` Reference: ${escapeText(result.submissionId)}.`
-          : "";
-        statusEl.textContent = `${result.message || "Your enquiry has been received."}${ref}`;
+        statusEl.textContent = "Thank you for your submission. We will get back to you.";
         statusEl.classList.remove("error");
         statusEl.classList.add("show");
       }
@@ -231,3 +224,44 @@ if (orgExpandAll && orgCollapseAll) {
   });
 }
 
+
+
+// Progressive reveal for editorial sections and institutional cards.
+// Content remains visible when IntersectionObserver is unavailable.
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const candidates = document.querySelectorAll(
+    "main > section, .page-hero .container, .org-card, .org-support-item, .programme, .programme-card, .focus-card, .org-photo-card"
+  );
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries, activeObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      activeObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+  candidates.forEach((element, index) => {
+    element.classList.add("motion-reveal");
+    element.dataset.motionDelay = String(index % 4);
+    observer.observe(element);
+  });
+})();
+
+// Close either navigation pattern after a selection and keep its state accessible.
+document.querySelectorAll("#mainNav a, #navLinks a").forEach((link) => {
+  link.addEventListener("click", () => {
+    const menu = link.closest("nav, .nav-links");
+    if (!menu) return;
+    menu.classList.remove("open");
+    const toggle = menu.id === "mainNav"
+      ? document.getElementById("menuToggle")
+      : document.getElementById("mobileMenuToggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      if (toggle.id === "menuToggle") toggle.textContent = "☰";
+    }
+  });
+});
